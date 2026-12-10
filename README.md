@@ -20,6 +20,7 @@ Twelve small spells you cast with your hands, in one page. Open it, pick one, al
 | **Flying Swords** | Five glowing swords circle your hand. Point, or flick your hand fast, to fire them in a fan; they fly back to you. A fist pulls them in tight and spins them faster. The pill switches the glow (Ice, Gold, Rose). |
 | **Hologram Hand** | A sci-fi scanner locks onto your hands: rotating rings, glowing joints and live readouts. Open palm sweeps a radar, pinch locks on, a fist raises a hex shield. The pill switches colour (Cyan, Amber, Magenta). |
 | **Koi Pond** | A pond full of koi. They swim up to an open hand and follow it, scatter if you move fast, and gather when you point to drop food. |
+| **Ink Water** | Black, indigo and red ink floating on wet paper. Point to draw, wave a palm to stir, make a fist to splash a drop, pinch to change ink. Mouse: drag, right-click, double-click. |
 
 **Scan my hands** (on the first page): hold each gesture for two seconds (open palm, fist, point, snap position, heart) and the tracking tunes itself to your hands. The scan is saved on your device, and every game shows a live "Seeing:" label so you can tell which gesture it reads.
 
