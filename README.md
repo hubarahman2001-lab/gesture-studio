@@ -4,7 +4,7 @@
 
 More of my work → [hubarahman2001-lab.github.io/portfolio](https://hubarahman2001-lab.github.io/portfolio/)
 
-Ten small spells you cast with your hands, in one page. Open it, pick one, allow the camera and hold your hand up.
+Twelve small spells you cast with your hands, in one page. Open it, pick one, allow the camera and hold your hand up.
 
 | Mode | How it works |
 | --- | --- |
@@ -18,6 +18,8 @@ Ten small spells you cast with your hands, in one page. Open it, pick one, allow
 | **Mood Effects** | Your hand changes the scene around you, like the webcam effect reels. Fist: a glass of lemonade and lemons raining down. Open palm: soft clouds drift around your hand. Peace sign: a burst of sparkles from your fingertips. One finger: light snow. No camera: hold the mouse button and tap the pill to switch effect. |
 | **Liquid Hands** | Glowing liquid that follows your hands. Open palm: pour and stir. Pinch: a steady stream. Fist: pull it into a ball, open your hand to burst it. The pill switches colours (Ocean, Ember, Aurora). |
 | **Flying Swords** | Five glowing swords circle your hand. Point, or flick your hand fast, to fire them in a fan; they fly back to you. A fist pulls them in tight and spins them faster. The pill switches the glow (Ice, Gold, Rose). |
+| **Hologram Hand** | A sci-fi scanner locks onto your hands: rotating rings, glowing joints and live readouts. Open palm sweeps a radar, pinch locks on, a fist raises a hex shield. The pill switches colour (Cyan, Amber, Magenta). |
+| **Koi Pond** | A pond full of koi. They swim up to an open hand and follow it, scatter if you move fast, and gather when you point to drop food. |
 
 **Scan my hands** (on the first page): hold each gesture for two seconds (open palm, fist, point, snap position, heart) and the tracking tunes itself to your hands. The scan is saved on your device, and every game shows a live "Seeing:" label so you can tell which gesture it reads.
 
