@@ -56,6 +56,19 @@ h1 i{color:#c9b8ff}
 .chip{display:flex;align-items:center;gap:8px;padding:8px 12px 8px 9px;border-radius:14px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#c8cce0;transition:border-color .2s,background .2s,color .2s}
 .chip svg{width:20px;height:20px;flex:none}
 .chip.act{border-color:var(--acc,#fff);color:#fff;background:rgba(255,255,255,.1)}
+/* hand scan */
+.scanbtn{display:flex;align-items:center;gap:16px;width:min(980px,100%);padding:14px 18px;border-radius:18px;border:1px dashed rgba(255,207,90,.45);background:linear-gradient(90deg,rgba(255,207,90,.08),rgba(255,255,255,.02));color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:transform .3s cubic-bezier(.32,.72,0,1),border-color .3s}
+.scanbtn:hover{border-color:#ffcf5a;transform:translateY(-2px)}.scanbtn:active{transform:scale(.98)}
+.scanbtn svg{width:44px;height:44px;flex:none}.scanbtn span{flex:1;display:flex;flex-direction:column;gap:2px}.scanbtn b{font-size:26px;line-height:1}.scanbtn small{font-size:11.5px;color:var(--dim)}
+.scanbtn i{font-style:normal;font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;border-radius:99px;border:1px solid var(--line);color:#c8cce0;white-space:nowrap}.scanbtn i.ok{border-color:#5dffa0;color:#5dffa0}
+#seeing{position:fixed;right:16px;top:64px;z-index:5;padding:7px 12px;border-radius:12px;background:var(--glass);border:1px solid var(--line);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#c8cce0;pointer-events:none;display:none;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#seeing b{color:#fff}
+#scanp{position:fixed;left:50%;top:76px;transform:translateX(-50%);width:min(460px,calc(100% - 24px));padding:20px 22px;border-radius:22px;background:rgba(12,14,28,.82);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);text-align:center;display:none}
+#scanp .ic{width:54px;height:54px;margin:0 auto 6px;color:#ffcf5a}#scanp .ic svg{width:100%;height:100%}
+#scanp h2{margin:0;font-size:34px;line-height:1.05}#scanp p{margin:8px 0 14px;font-size:12px;color:var(--dim);line-height:1.6}
+#scanp .bar{height:6px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}#scanp .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffcf5a,#5dffa0);border-radius:9px}
+#scanp .dots{display:flex;gap:6px;justify-content:center;margin-top:14px}#scanp .dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.15)}#scanp .dots i.done{background:#5dffa0}#scanp .dots i.now{background:#ffcf5a}
+#scanp .go{margin-top:16px;display:none;justify-content:center;gap:8px}
 #toast{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);font-size:clamp(26px,4vw,42px);text-align:center;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.8);opacity:0;transition:opacity .6s;pointer-events:none;max-width:90vw}
 #toast.on{opacity:1}
 body.m-tree #toast{top:auto;bottom:84px;transform:translateX(-50%);font-size:clamp(20px,2.6vw,30px)}
@@ -79,8 +92,8 @@ body.m-tree #toast{top:auto;bottom:84px;transform:translateX(-50%);font-size:cla
     <button class="card c-tree" data-mode="tree" aria-label="Open the Christmas tree">
       <svg class="ic" viewBox="0 0 64 64" fill="none"><g fill="#5dffa0"><circle cx="32" cy="12" r="1.6"/><circle cx="28" cy="20" r="1.6"/><circle cx="36" cy="20" r="1.6"/><circle cx="32" cy="20" r="1.6" fill="#ffcf5a"/><circle cx="24" cy="28" r="1.6"/><circle cx="28" cy="28" r="1.6" fill="#ff5c7a"/><circle cx="32" cy="28" r="1.6"/><circle cx="36" cy="28" r="1.6"/><circle cx="40" cy="28" r="1.6" fill="#59a8ff"/><circle cx="20" cy="38" r="1.6"/><circle cx="24" cy="38" r="1.6"/><circle cx="28" cy="38" r="1.6"/><circle cx="32" cy="38" r="1.6" fill="#ff5fd2"/><circle cx="36" cy="38" r="1.6"/><circle cx="40" cy="38" r="1.6"/><circle cx="44" cy="38" r="1.6" fill="#ffcf5a"/><circle cx="16" cy="48" r="1.6"/><circle cx="20" cy="48" r="1.6" fill="#ff8a3d"/><circle cx="24" cy="48" r="1.6"/><circle cx="28" cy="48" r="1.6"/><circle cx="32" cy="48" r="1.6"/><circle cx="36" cy="48" r="1.6" fill="#9b6bff"/><circle cx="40" cy="48" r="1.6"/><circle cx="44" cy="48" r="1.6"/><circle cx="48" cy="48" r="1.6"/></g><path d="M32 3v5M29.5 5.5h5" stroke="#fff3c4" stroke-width="1.6" stroke-linecap="round"/><path d="M30 54h4v5h-4z" fill="#8d6442"/></svg>
       <div class="t serif">The Tree</div>
-      <div class="d">Grow a glowing tree out of tiny characters. Keep your hands up or it fades.</div>
-      <div class="g"><span>Palm grows</span><span>Two palms light</span><span>Pinch ornaments</span><span>Fist snows</span></div>
+      <div class="d">Grow a glowing tree out of tiny characters, one gesture at a time.</div>
+      <div class="g"><span>Palm grows</span><span>Circles light</span><span>Snap star</span><span>Heart reindeer</span></div>
     </button>
     <button class="card c-fog" data-mode="fog" aria-label="Open the fog mirror">
       <svg class="ic" viewBox="0 0 64 64" fill="none"><ellipse cx="32" cy="32" rx="19" ry="25" stroke="#bfe3ff" stroke-width="2"/><ellipse cx="32" cy="32" rx="14" ry="20" fill="#bfe3ff" opacity=".18"/><path d="M22 36c4-6 9-2 12-7s6-3 8-1" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/><path d="M27 40v6M33 37v8M39 33v5" stroke="#bfe3ff" stroke-width="1.6" stroke-linecap="round" opacity=".7"/><path d="M50 14c3 1 4 4 2 6M54 10c4 2 6 7 3 11" stroke="#bfe3ff" stroke-width="1.6" stroke-linecap="round" opacity=".6"/></svg>
@@ -91,10 +104,15 @@ body.m-tree #toast{top:auto;bottom:84px;transform:translateX(-50%);font-size:cla
     <button class="card c-orb" data-mode="orb" aria-label="Open the energy orb">
       <svg class="ic" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="22" fill="url(#og)"/><ellipse cx="32" cy="32" rx="21" ry="8" transform="rotate(-25 32 32)" stroke="#d9ceff" stroke-width="1.4" opacity=".8"/><ellipse cx="32" cy="32" rx="18" ry="6" transform="rotate(40 32 32)" stroke="#9ffcf0" stroke-width="1.4" opacity=".7"/><ellipse cx="32" cy="32" rx="14" ry="4" transform="rotate(95 32 32)" stroke="#fff" stroke-width="1.2" opacity=".6"/><circle cx="32" cy="32" r="6" fill="#fff"/><defs><radialGradient id="og"><stop offset="0" stop-color="#b69bff" stop-opacity=".8"/><stop offset="1" stop-color="#7b5cff" stop-opacity="0"/></radialGradient></defs></svg>
       <div class="t serif">Spirit Orb</div>
-      <div class="d">Hold your palm open to charge a spinning orb of light. Close your fist to release it.</div>
-      <div class="g"><span>Palm charges</span><span>Fist bursts</span><span>Two palms merge</span></div>
+      <div class="d">Hold both palms up and a spinning orb of light forms between them. Clap or make fists to release it.</div>
+      <div class="g"><span>Both palms hold</span><span>Apart grows</span><span>Clap releases</span></div>
     </button>
   </div>
+  <button class="scanbtn" id="scanbtn" aria-label="Scan my hands">
+    <svg viewBox="0 0 40 40" fill="none"><path d="M6 13V8a2 2 0 0 1 2-2h5M27 6h5a2 2 0 0 1 2 2v5M34 27v5a2 2 0 0 1-2 2h-5M13 34H8a2 2 0 0 1-2-2v-5" stroke="#ffcf5a" stroke-width="2" stroke-linecap="round"/><path d="M15 22v-8a1.6 1.6 0 0 1 3.2 0v6M18.2 20v-9a1.6 1.6 0 0 1 3.2 0v9M21.4 20v-7a1.6 1.6 0 0 1 3.2 0v8M24.6 21v-3a1.6 1.6 0 0 1 3.2 0v5c0 4-2.7 7-6.4 7s-5.2-2.2-6.3-4.2l-1.8-3.3a1.4 1.4 0 0 1 2.4-1.4L15 23" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 20h24" stroke="#ffcf5a" stroke-width="1.4" stroke-dasharray="2 3" opacity=".8"/></svg>
+    <span><b class="serif">Scan my hands</b><small>Teach it your gestures once, for better tracking in every game</small></span>
+    <i id="scanstate">Not scanned</i>
+  </button>
   <div class="foot">Camera and microphone stay on your device. Nothing is recorded or sent anywhere.<br>© 2026 Huba Rahman · <a href="https://hubarahman2001-lab.github.io/portfolio/" style="color:#c9b8ff;text-decoration:none;border-bottom:1px solid rgba(201,184,255,.4)">See more of my work</a></div>
 </main>
 
@@ -110,6 +128,8 @@ body.m-tree #toast{top:auto;bottom:84px;transform:translateX(-50%);font-size:cla
 </div>
 <div id="legend"></div>
 <div id="toast"></div>
+<div id="seeing">Seeing: <b id="seeingt">No hand</b></div>
+<div id="scanp"><div class="ic" id="scanic"></div><h2 class="serif" id="scant">Open palm</h2><p id="scand">Hold it up to the camera</p><div class="bar"><i id="scanbar"></i></div><div class="dots" id="scandots"></div><div class="go" id="scango"><button class="pill" id="scanagain">Scan again</button><button class="pill" id="scandone">Back to the games</button></div></div>
 
 <script>
 /* © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell. */
@@ -179,6 +199,9 @@ async function startCamera(){
 
 // ---- gestures ----
 const TIPS=[8,12,16,20],PIPS=[6,10,14,18];
+// your own hand scan (saved on this device); without it, standard rules are used
+let CAL=null;try{CAL=JSON.parse(localStorage.getItem('gs-cal')||'null');}catch(e){}
+let lastSnap=0;
 const memo={};   // per hand: smoothed points and gesture timers
 function readHands(rect,dt){
   const out=[];const m=camMap(rect);
@@ -191,15 +214,16 @@ function readHands(rect,dt){
     M.lost=0;
     const P=M.pts,lm=h.lm,size=dist(P[0],P[9])||1;
     const d3=(a,b)=>Math.hypot(lm[a].x-lm[b].x,lm[a].y-lm[b].y,(lm[a].z-lm[b].z)*.6);
-    const exts=TIPS.map((t,i)=>d3(0,t)>d3(0,PIPS[i])*1.1);const ext=exts.filter(Boolean).length,others=exts.slice(1).filter(Boolean).length;
+    const exts=TIPS.map((t,i)=>d3(0,t)>d3(0,PIPS[i])*(CAL?CAL.ext[i]:1.1));const ext=exts.filter(Boolean).length,others=exts.slice(1).filter(Boolean).length;
     const pinchNow=d3(4,8)<d3(0,9)*.3&&exts[1];
-    const midPinch=d3(4,12)<d3(0,9)*.28&&!pinchNow;
+    const midPinch=d3(4,12)<d3(0,9)*(CAL?CAL.snap:.28)&&!pinchNow;
     const g={open:ext>=4&&!pinchNow,fist:ext===0&&!pinchNow&&!midPinch,pinch:pinchNow,point:exts[0]&&others===0&&!pinchNow};
     const now=performance.now();
     // a snap: thumb and middle finger touch, then flick apart quickly
     if(midPinch){if(!M.mp)M.mpT=now;M.mp=true;}
     let snap=false;if(!midPinch&&M.mp){M.mp=false;snap=now-M.mpT<650&&now-M.mpT>40;}
-    const hand={key,pts:P,size,ext,exts,center:{x:(P[0].x+P[5].x+P[9].x+P[13].x+P[17].x)/5,y:(P[0].y+P[5].y+P[9].y+P[13].y+P[17].y)/5},tip:P[8],snapEdge:snap};
+    if(snap)lastSnap=now;
+    const hand={key,pts:P,lm,size,ext,exts,center:{x:(P[0].x+P[5].x+P[9].x+P[13].x+P[17].x)/5,y:(P[0].y+P[5].y+P[9].y+P[13].y+P[17].y)/5},tip:P[8],snapEdge:snap};
     const tv=M.lt?{x:(P[8].x-M.lt.x)/Math.max(dt,.001),y:(P[8].y-M.lt.y)/Math.max(dt,.001)}:{x:0,y:0};M.lt={x:P[8].x,y:P[8].y};
     M.tsp=lerp(M.tsp||0,Math.hypot(tv.x,tv.y)/size,clamp(dt*8,0,1));hand.tipSpeed=M.tsp;
     const cv2=M.lc?{x:(hand.center.x-M.lc.x)/Math.max(dt,.001)}:{x:0};M.lc={x:hand.center.x};M.csx=lerp(M.csx||0,cv2.x/size,clamp(dt*8,0,1));hand.palmVX=M.csx;
@@ -225,6 +249,20 @@ function mouseHand(out,dt){
   const h={key:'mouse',pts:null,size:s,center:c,tip:c,tipSpeed:MS.sp,palmVX:0,snapEdge:false,ext:g.open?5:0,pointT:g.point?1:0,fistT:g.fist?1:0};
   Object.keys(g).forEach(k=>{h[k]=g[k];h[k+'Edge']=g[k]&&!MS.was[k];MS.was[k]=g[k];});
   if(g.open||g.fist||g.pinch)out.push(h);
+}
+function heartOf(hands){
+  if(hands.length<2||!hands[0].pts||!hands[1].pts)return false;
+  const c=CAL&&CAL.heart||{tips:.38,thumbs:.38,gap:.55},[a,b]=hands,sz=(a.size+b.size)/2,ia=a.pts[8],ib=b.pts[8],ta=a.pts[4],tb=b.pts[4];
+  return dist(ia,ib)<sz*c.tips&&dist(ta,tb)<sz*c.thumbs&&((ta.y+tb.y)-(ia.y+ib.y))/2>sz*c.gap&&!(a.exts&&a.exts[1])&&!(b.exts&&b.exts[1])&&dist(a.pts[12],b.pts[12])>sz*.3;
+}
+// what the camera thinks you are doing right now
+function seeing(hands){
+  if(!hands.length)return'No hand';
+  if(heartOf(hands))return'Heart';
+  if(performance.now()-lastSnap<700)return'Snap';
+  const o=hands.filter(h=>h.open).length;if(o>=2)return'Both palms';if(o)return'Palm';
+  if(hands.some(h=>h.point))return'Pointing';if(hands.some(h=>h.fist))return'Fist';if(hands.some(h=>h.pinch))return'Pinch';
+  return'Hand, gesture unclear';
 }
 const BONES=[[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]];
 function drawSkeleton(hands,col='#ffffff',alpha=.85,clip){
@@ -344,10 +382,7 @@ const tree={
     // 4. both palms: rainbow lights and a present
     if((open.length>=2||keys.includes('p'))&&ready){T.rainbow=Math.min(1,T.rainbow+(keys.includes('p')?1:dt*.9));T.lit=Math.max(T.lit,T.tiers);if(T.rainbow>.6&&!T.gift){T.gift=.001;chime(780);}if(T.rainbow>=1)this.say(4);}
     // 5. heart: index tips touching at the top, thumb tips touching below, middle fingers folded, held for a moment
-    let heartNow=false;
-    if(hands.length>=2&&hands[0].pts&&hands[1].pts){const[a,b]=hands,sz=(a.size+b.size)/2,ia=a.pts[8],ib=b.pts[8],ta=a.pts[4],tb=b.pts[4];
-      const tipsTouch=dist(ia,ib)<sz*.38,thumbsTouch=dist(ta,tb)<sz*.38,gap=((ta.y+tb.y)-(ia.y+ib.y))/2>sz*.55,midFold=!(a.exts&&a.exts[1])&&!(b.exts&&b.exts[1]),apart=dist(a.pts[12],b.pts[12])>sz*.3;
-      heartNow=tipsTouch&&thumbsTouch&&gap&&midFold&&apart;}
+    const heartNow=heartOf(hands);
     T.heartT=heartNow?T.heartT+dt:0;
     if((T.heartT>.6||keys.includes('h'))&&ready&&!T.deer){T.deer=.001;[660,880,1100].forEach((f,i)=>tone(f,.6,'sine',.06,i*.12));}
     if(T.deer>=1)this.say(5);
@@ -574,6 +609,54 @@ function hum(o){if(muted||!audio()){stopHum(o);return;}if(!o.hum&&o.vis>.05){con
 function stopHum(o){if(o&&o.hum){try{o.hum.g.gain.setTargetAtTime(0,AC.currentTime,.05);const h=o.hum;setTimeout(()=>{h.os.stop();h.o2.stop();},200);}catch(e){}o.hum=null;}}
 $('#palbtn').onclick=()=>{O.pal=(O.pal+1)%OPALS.length;$('#palname').textContent=OPALS[O.pal].name;tone(520+O.pal*120,.3,'triangle',.06);};
 
+// ================= HAND SCAN =================
+// asks for each gesture in turn, measures your hands, and saves thresholds that fit them
+const med=a=>{if(!a.length)return 0;const b=[...a].sort((x,y)=>x-y);return b[b.length>>1];};
+const SC={};
+const SSTEPS=[
+  {k:'palm',t:'Open palm',d:'Hold one open hand up, fingers spread, palm facing the camera',ic:'palm',n:1},
+  {k:'fist',t:'Fist',d:'Now close that hand into a fist',ic:'fist',n:1},
+  {k:'point',t:'Point',d:'Point one finger up, other fingers folded',ic:'point',n:1},
+  {k:'snap',t:'Snap position',d:'Press your thumb and middle finger together, side-on to the camera, and hold',ic:'snap',n:1},
+  {k:'heart',t:'Heart',d:'Make a heart with both hands: index fingertips touching at the top, thumbs touching below',ic:'heart',n:2}];
+const scan={
+  name:'Hand scan',acc:'#ffcf5a',
+  layout(){},
+  enter(){Object.assign(SC,{i:0,t:0,data:{},done:false});legend([],this.acc);$('#scanp').style.display='block';$('#scango').style.display='none';
+    $('#scandots').innerHTML=SSTEPS.map(()=>'<i></i>').join('');this.show();},
+  exit(){$('#scanp').style.display='none';},
+  show(){const st=SSTEPS[SC.i];if(!st)return;$('#scanic').innerHTML=ICON[st.ic];$('#scant').textContent=st.t;$('#scand').textContent=camOn?st.d:'The scan needs the camera. Allow camera access and try again.';
+    [...$('#scandots').children].forEach((d,j)=>d.className=j<SC.i?'done':j===SC.i?'now':'');},
+  update(dt,hands){
+    if(SC.done)return;const st=SSTEPS[SC.i];const hs=hands.filter(h=>h.lm);
+    if(hs.length>=st.n){
+      const a=hs[0],lm=a.lm,d3=(x,y)=>Math.hypot(lm[x].x-lm[y].x,lm[x].y-lm[y].y,(lm[x].z-lm[y].z)*.6);
+      const D=SC.data[st.k]||(SC.data[st.k]={r:[[],[],[],[]],s:[],h:[]});
+      TIPS.forEach((t,j)=>D.r[j].push(d3(0,t)/d3(0,PIPS[j])));D.s.push(d3(4,12)/d3(0,9));
+      if(st.n===2){const[b,c]=hs,sz=(b.size+c.size)/2;D.h.push([dist(b.pts[8],c.pts[8])/sz,dist(b.pts[4],c.pts[4])/sz,((b.pts[4].y+c.pts[4].y)-(b.pts[8].y+c.pts[8].y))/2/sz]);}
+      SC.t+=dt;
+    }
+    $('#scanbar').style.width=Math.min(100,SC.t/2*100)+'%';
+    if(SC.t>=2){SC.t=0;SC.i++;tone(660+SC.i*110,.25,'triangle',.06);
+      if(SC.i>=SSTEPS.length)this.finish();else this.show();}
+  },
+  finish(){
+    const D=SC.data,ext=[0,1,2,3].map(j=>clamp((med(D.palm.r[j])+med(D.fist.r[j]))/2,1.0,1.45));
+    const pin=med(D.snap.s),opn=med(D.palm.s),snap=clamp(pin+(opn-pin)*.4,.15,.5);
+    const hh=D.heart.h,tips=med(hh.map(x=>x[0])),thumbs=med(hh.map(x=>x[1])),gap=med(hh.map(x=>x[2]));
+    CAL={ext,snap,heart:{tips:clamp(tips*1.8+.08,.25,.7),thumbs:clamp(thumbs*1.8+.08,.25,.7),gap:clamp(gap*.55,.2,1.2)}};
+    try{localStorage.setItem('gs-cal',JSON.stringify(CAL));}catch(e){}
+    SC.done=true;scanState();chime(880);
+    $('#scanic').innerHTML=ICON.palms;$('#scant').textContent='All set';$('#scand').textContent='Your gestures are saved on this device. Every game now uses them.';
+    [...$('#scandots').children].forEach(d=>d.className='done');$('#scango').style.display='flex';
+  },
+  draw(hands){
+    ctx.setTransform(DPR,0,0,DPR,0,0);ctx.fillStyle='#05060c';ctx.fillRect(0,0,W,H);
+    drawCam({x:0,y:0,w:W,h:H},'brightness(.6) saturate(.8)');
+    drawSkeleton(hands,'#ffcf5a',.95);
+  }
+};
+
 // ================= menu background =================
 const stars=[];for(let i=0;i<160;i++)stars.push({x:Math.random(),y:Math.random(),s:Math.random()*1.6+.3,p:Math.random()*7,v:.2+Math.random()});
 function drawMenu(t){
@@ -584,17 +667,20 @@ function drawMenu(t){
 }
 
 // ================= flow =================
-let mode=null;const MODES={tree,fog,orb};
+let mode=null;const MODES={tree,fog,orb,scan};
 function go(name){audio();mode=MODES[name];document.body.className='m-'+name;$('#menu').classList.add('off');$('#hud').classList.add('on');$('#legend').classList.add('on');$('#title').textContent=mode.name;mode.layout();mode.enter();startCamera();}
-function goMenu(){if(!mode)return;mode.exit&&mode.exit();mode=null;document.body.className='';$('#menu').classList.remove('off');$('#hud').classList.remove('on');$('#legend').classList.remove('on');}
+function goMenu(){if(!mode)return;mode.exit&&mode.exit();mode=null;document.body.className='';$('#seeing').style.display='none';$('#menu').classList.remove('off');$('#hud').classList.remove('on');$('#legend').classList.remove('on');}
 document.querySelectorAll('.card').forEach(b=>b.onclick=()=>go(b.dataset.mode));
+$('#scanbtn').onclick=()=>go('scan');$('#scanagain').onclick=()=>scan.enter();$('#scandone').onclick=goMenu;
+const scanState=()=>{const e=$('#scanstate');e.textContent=CAL?'Scanned':'Not scanned';e.className=CAL?'ok':'';};scanState();
 $('#back').onclick=goMenu;$('#reset').onclick=()=>{if(mode){mode.enter();tone(440,.2,'triangle',.05);}};
 let last=performance.now();
 function frame(now){
   const dt=Math.min(.05,(now-last)/1000);last=now;
   ctx.setTransform(1,0,0,1,0,0);ctx.filter='none';ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
   if(!mode)drawMenu(now/1000);
-  else{const rect=mode===tree?T.cam:{x:0,y:0,w:W,h:H};const hands=readHands(rect,dt);if(handModel&&camOn)status(hands.length?(hands.length===2?'Two hands':'One hand'):'Show your hand','ok');mode.update(dt,hands);mode.draw(hands);}
+  else{const rect=mode===tree?T.cam:{x:0,y:0,w:W,h:H};const hands=readHands(rect,dt);if(handModel&&camOn)status(hands.length?(hands.length===2?'Two hands':'One hand'):'Show your hand','ok');mode.update(dt,hands);mode.draw(hands);
+    const sg=$('#seeing');if(mode!==scan){sg.style.display='block';$('#seeingt').textContent=seeing(hands);sg.style.top=(mode===tree?T.cam.y+T.cam.h+8:64)+'px';}else sg.style.display='none';}
   requestAnimationFrame(frame);
 }
 resize();

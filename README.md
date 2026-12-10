@@ -12,6 +12,8 @@ Three small spells you cast with your hands, in one page. Open it, pick one, all
 | **Fog Mirror** | Your camera becomes a bathroom mirror. Blow into the microphone (or hold the Breathe button / space bar) to fog it up, wipe it clear with an open palm, write with one finger. Drips run down where you wipe. |
 | **Spirit Orb** | Hold both palms up, facing each other, and a spinning orb of light forms between them. Move your hands apart to make it bigger, close your fists or clap to release it in a burst. Three colour themes. |
 
+**Scan my hands** (on the first page): hold each gesture for two seconds (open palm, fist, point, snap position, heart) and the tracking tunes itself to your hands. The scan is saved on your device, and every game shows a live "Seeing:" label so you can tell which gesture it reads.
+
 No camera? The mouse stands in for a hand: hold the button to grow the tree, keys L (lights), S (star), P (palms), H (heart), W (wave); hold the button to wipe the mirror or hold the orb.
 
 ## Private by design
