@@ -33,7 +33,7 @@ h1 i{color:#c9b8ff}
 .card .d{margin-top:8px;font-size:12px;line-height:1.6;color:var(--dim)}
 .card .g{margin-top:14px;display:flex;gap:6px;flex-wrap:wrap}
 .card .g span{font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:99px;border:1px solid var(--line);color:#c8cce0}
-.c-tree{--acc:#5dffa0;--glow:#22c46a}.c-fog{--acc:#bfe3ff;--glow:#7fb6e8}.c-orb{--acc:#b69bff;--glow:#7b5cff}.c-frame{--acc:#ff8fb1;--glow:#e6457a}.c-piano{--acc:#ffc857;--glow:#e69a00}
+.c-tree{--acc:#5dffa0;--glow:#22c46a}.c-fog{--acc:#bfe3ff;--glow:#7fb6e8}.c-orb{--acc:#b69bff;--glow:#7b5cff}.c-frame{--acc:#ff8fb1;--glow:#e6457a}.c-piano{--acc:#ffc857;--glow:#e69a00}.c-garden{--acc:#ff9a7a;--glow:#e5532b}
 .foot{font-size:11px;color:#5d6280;text-align:center;line-height:1.7}
 /* hud */
 #hud{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;gap:10px;padding:max(14px,env(safe-area-inset-top)) 16px 0;pointer-events:none;opacity:0;transition:opacity .4s}
@@ -87,7 +87,7 @@ body.m-tree #toast{top:auto;bottom:84px;transform:translateX(-50%);font-size:cla
   <div>
     <div class="kick" style="text-align:center">Webcam · hands · a little magic</div>
     <h1 class="serif">Gesture <i>Studio</i></h1>
-    <p class="sub">Five small spells you cast with your hands. Pick one, allow the camera, and hold your hand up so it can see you.</p>
+    <p class="sub">Six small spells you cast with your hands. Pick one, allow the camera, and hold your hand up so it can see you.</p>
   </div>
   <div class="cards">
     <button class="card c-tree" data-mode="tree" aria-label="Open the Christmas tree">
@@ -119,6 +119,12 @@ body.m-tree #toast{top:auto;bottom:84px;transform:translateX(-50%);font-size:cla
       <div class="t serif">Air Piano</div>
       <div class="d">Play a glowing piano in mid-air. Touch the keys at the bottom of the screen with your fingertips, both hands at once.</div>
       <div class="g"><span>Fingertips play</span><span>Chords</span><span>Snap changes sound</span></div>
+    </button>
+    <button class="card c-garden" data-mode="garden" aria-label="Open the finger garden">
+      <svg class="ic" viewBox="0 0 64 64" fill="none"><path d="M32 58V30" stroke="#6fd98c" stroke-width="3" stroke-linecap="round"/><path d="M32 48c-8-1-11-6-11-10 7 0 11 4 11 10zM32 42c7-1 10-5 10-9-6 0-10 3-10 9z" fill="#6fd98c"/><g fill="#ff9a7a"><ellipse cx="32" cy="14" rx="5" ry="9"/><ellipse cx="32" cy="14" rx="5" ry="9" transform="rotate(72 32 24)"/><ellipse cx="32" cy="14" rx="5" ry="9" transform="rotate(144 32 24)"/><ellipse cx="32" cy="14" rx="5" ry="9" transform="rotate(216 32 24)"/><ellipse cx="32" cy="14" rx="5" ry="9" transform="rotate(288 32 24)"/></g><circle cx="32" cy="24" r="4.5" fill="#ffe27a"/></svg>
+      <div class="t serif">Finger Garden</div>
+      <div class="d">Hold your fingers up and flowers bloom from every fingertip. Pinch to plant one that stays, make a fist to clear the garden.</div>
+      <div class="g"><span>Fingers bloom</span><span>Pinch plants</span><span>Butterflies come</span></div>
     </button>
   </div>
   <button class="scanbtn" id="scanbtn" aria-label="Scan my hands">
@@ -872,6 +878,73 @@ const piano={
 };
 function nextVoice(){PN.voice=(PN.voice+1)%VOICES.length;$('#palname').textContent=VOICES[PN.voice];tone(520+PN.voice*120,.3,'triangle',.06);}
 
+// ================= Finger Garden =================
+const GD={tips:{},pl:[],bf:[],parts:[],pals:[['#ff8fa3','#ffd0d9'],['#ffd23f','#fff2a8'],['#ff7ac8','#ffc2e8'],['#b79bff','#e2d6ff'],['#6fd3ff','#c9eeff'],['#ff9a5c','#ffd2b0']],kn:[0,1,2,3,4]};
+const gHash=i=>(Math.sin(i*127.1)*43758.5453)%1;
+function gPt(a,c,b,u){const v=1-u;return{x:v*v*a.x+2*v*u*c.x+u*u*b.x,y:v*v*a.y+2*v*u*c.y+u*u*b.y};}
+function gStem(root,tip,t,id,grow){
+  const e={x:lerp(root.x,tip.x,grow),y:lerp(root.y,tip.y,grow)},c={x:lerp(root.x,e.x,.5)+Math.sin(t*1.4+id)*14,y:lerp(root.y,e.y,.55)};
+  ctx.strokeStyle='#3fae6a';ctx.lineWidth=Math.max(2.5,H*.005);ctx.lineCap='round';ctx.beginPath();ctx.moveTo(root.x,root.y);ctx.quadraticCurveTo(c.x,c.y,e.x,e.y);ctx.stroke();
+  [[.36,-1],[.62,1]].forEach(([u,sd])=>{if(grow<u)return;const q=gPt(root,c,e,u),L=Math.max(14,H*.035)*Math.min(1,(grow-u)*4+.2);ctx.fillStyle='#4fc97c';ctx.beginPath();ctx.moveTo(q.x,q.y);ctx.quadraticCurveTo(q.x+sd*L*.9,q.y-L*.9,q.x+sd*L*1.5,q.y-L*.35);ctx.quadraticCurveTo(q.x+sd*L*.8,q.y+L*.1,q.x,q.y);ctx.fill();});
+  return e;
+}
+function gFlower(x,y,r,b,pal,t,rot){
+  if(b<=.01)return;
+  const n=7,len=r*(.3+.7*b),w=r*.34*(.5+.5*b),open=Math.min(1,b*1.4);
+  ctx.save();ctx.translate(x,y);ctx.rotate(rot+Math.sin(t*1.2+x*.01)*.08);
+  const g=ctx.createRadialGradient(0,0,0,0,0,r*1.7);g.addColorStop(0,pal[0]+'55');g.addColorStop(1,pal[0]+'00');ctx.globalCompositeOperation='lighter';ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,r*1.7,0,7);ctx.fill();ctx.globalCompositeOperation='source-over';
+  for(let i=0;i<n;i++){const a=i/n*Math.PI*2,sp=a*open+(1-open)*(-Math.PI/2+i*.04);ctx.save();ctx.rotate(sp+Math.PI/2*(1-open)*0);ctx.rotate(0);
+    const pg=ctx.createLinearGradient(0,0,0,-len);pg.addColorStop(0,pal[1]);pg.addColorStop(1,pal[0]);ctx.fillStyle=pg;ctx.beginPath();ctx.moveTo(0,0);ctx.bezierCurveTo(-w*1.4,-len*.35,-w,-len*.95,0,-len);ctx.bezierCurveTo(w,-len*.95,w*1.4,-len*.35,0,0);ctx.fill();ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=1;ctx.stroke();ctx.restore();}
+  const cr=r*.2*(.6+.4*b);ctx.fillStyle='#ffe27a';ctx.beginPath();ctx.arc(0,0,cr,0,7);ctx.fill();ctx.fillStyle='#e8a93a';for(let i=0;i<6;i++){const a=i*1.05;ctx.beginPath();ctx.arc(Math.cos(a)*cr*.55,Math.sin(a)*cr*.55,cr*.14,0,7);ctx.fill();}
+  ctx.restore();
+}
+function gBurst(x,y,pal,n){for(let i=0;i<n;i++)GD.parts.push({x,y,vx:(Math.random()-.5)*160,vy:-30-Math.random()*120,r:3+Math.random()*4,life:1,c:pal[Math.random()<.5?0:1],pet:true,a:Math.random()*7});}
+const garden={
+  name:'Finger Garden',acc:'#ff9a7a',
+  layout(){},
+  enter(){GD.tips={};GD.pl=[];GD.parts=[];GD.bf=Array.from({length:6},(_,i)=>({x:Math.random()*W,y:H*.3+Math.random()*H*.3,tx:0,ty:0,k:i,ph:Math.random()*7,c:GD.pals[i%GD.pals.length][0],tgt:-1}));
+    legend([['grow','point','Fingers up · flowers bloom'],['plant','pinch','Pinch · plant a flower'],['fist','fist','Fist · clear the garden']],this.acc);
+    toast('Hold your fingers up','a flower blooms on every fingertip. Pinch to plant one. No camera? Hold the mouse, double-click to plant.',4600);},
+  exit(){},
+  update(dt,hands){
+    const seen={},gy=H*.93;let growing=false;
+    hands.forEach(h=>{
+      if(h.key==='mouse'){if(MS.down){seen.m={x:MS.x,y:MS.y,r:30,pal:GD.pals[1]};}}
+      else[4,8,12,16,20].forEach((ti,j)=>{if(j&&!h.exts[j-1])return;seen[h.key+ti]={x:h.pts[ti].x,y:h.pts[ti].y,r:clamp(h.size*.2,22,46),pal:GD.pals[j%GD.pals.length]};});
+      const pt=h.key==='mouse'?{x:MS.x,y:MS.y}:{x:(h.pts[4].x+h.pts[8].x)/2,y:(h.pts[4].y+h.pts[8].y)/2};
+      if(h.pinchEdge&&GD.pl.length<45){GD.pl.push({x:pt.x,ty:clamp(pt.y,H*.15,H*.75),g:0,b:0,pal:GD.pals[Math.floor(Math.random()*GD.pals.length)],id:Math.random()*99,r:26+Math.random()*16,rot:Math.random()*6});chime(660+Math.random()*400);}
+      if(h.fistEdge&&GD.pl.length){GD.pl.forEach(f=>gBurst(f.x,f.ty,f.pal,8));GD.pl=[];tone(200,.4,'triangle',.08);}
+    });
+    Object.keys(seen).forEach(id=>{const s=seen[id],o=GD.tips[id]||(GD.tips[id]={x:s.x,y:s.y,b:0,id:Object.keys(GD.tips).length*1.7});o.x=lerp(o.x,s.x,clamp(dt*20,.3,1));o.y=lerp(o.y,s.y,clamp(dt*20,.3,1));o.r=s.r;o.pal=s.pal;o.live=true;const nb=Math.min(1,o.b+dt*1.1);if(o.b<.55&&nb>=.55)tone(880+Math.random()*500,.4,'sine',.04);o.b=nb;growing=true;});
+    Object.keys(GD.tips).forEach(id=>{const o=GD.tips[id];if(!seen[id]){o.b-=dt*1.6;if(o.b<=0){gBurst(o.x,o.y,o.pal,10);delete GD.tips[id];}}});
+    GD.pl.forEach(f=>{f.g=Math.min(1,f.g+dt*.6);f.b=Math.max(0,Math.min(1,(f.g-.55)*2.2));});
+    if(Math.random()<dt*10)Object.values(GD.tips).concat(GD.pl.map(f=>({x:f.x,y:f.ty,b:f.b,r:f.r}))).forEach(o=>{if(o.b>.7&&Math.random()<.18)GD.parts.push({x:o.x+(Math.random()-.5)*o.r,y:o.y,vx:(Math.random()-.5)*20,vy:-20-Math.random()*40,r:1.5+Math.random()*2,life:1,c:'#fff6c0'});});
+    GD.parts.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.pet){p.vy+=260*dt;p.vx*=1-dt*.8;p.a+=dt*4;}p.life-=dt*(p.pet?.5:.9);});GD.parts=GD.parts.filter(p=>p.life>0&&p.y<H+20);
+    // butterflies drift to blooms
+    const bl=Object.values(GD.tips).filter(o=>o.b>.8).map(o=>({x:o.x,y:o.y})).concat(GD.pl.filter(f=>f.b>.8).map(f=>({x:f.x,y:f.ty})));
+    GD.bf.forEach(b=>{b.ph+=dt;if(bl.length){const q=bl[(b.k)%bl.length];b.tx=q.x+Math.cos(b.ph*1.7+b.k)*70;b.ty=q.y-30+Math.sin(b.ph*2.1+b.k)*45;}else{b.tx=W*(.15+.7*((b.k*.37)%1))+Math.cos(b.ph*.6+b.k)*120;b.ty=H*.35+Math.sin(b.ph*.8+b.k)*H*.18;}
+      b.x=lerp(b.x,b.tx,clamp(dt*1.2,0,1));b.y=lerp(b.y,b.ty,clamp(dt*1.2,0,1));});
+    lit({grow:growing,plant:hands.some(h=>h.pinch),fist:hands.some(h=>h.fist)});
+  },
+  draw(hands){
+    ctx.setTransform(DPR,0,0,DPR,0,0);const t=performance.now()/1000,gy=H*.93;
+    const bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#2a1740');bg.addColorStop(.6,'#5c2a52');bg.addColorStop(1,'#16311f');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+    camFull('brightness(.5) saturate(.85) sepia(.2)');
+    ctx.fillStyle='rgba(60,20,70,.28)';ctx.fillRect(0,0,W,H);
+    // grass
+    ctx.fillStyle='#17301f';ctx.fillRect(0,gy,W,H-gy);
+    for(let i=0;i<Math.ceil(W/9);i++){const x=i*9+gHash(i)*5,h=H*(.025+Math.abs(gHash(i+9))*.04),sw=Math.sin(t*1.5+i*.4)*5;ctx.fillStyle=i%3?'#2d6a40':'#3b8650';ctx.beginPath();ctx.moveTo(x-4,gy+4);ctx.quadraticCurveTo(x+sw*.4,gy-h*.5,x+sw,gy-h);ctx.quadraticCurveTo(x+sw*.4+3,gy-h*.4,x+4,gy+4);ctx.fill();}
+    // planted flowers, then finger flowers
+    GD.pl.forEach(f=>{const e=gStem({x:f.x,y:gy},{x:f.x,y:f.ty},t,f.id,Math.min(1,f.g*1.8));gFlower(e.x,e.y,f.r,f.b,f.pal,t,f.rot);});
+    Object.values(GD.tips).forEach(o=>{const root={x:o.x+(o.x-W/2)*.12,y:gy},gr=Math.min(1,o.b*2.2),e=gStem(root,{x:o.x,y:o.y},t,o.id,gr);gFlower(o.x,o.y,o.r,Math.max(0,(o.b-.25)/.75),o.pal,t,o.id);});
+    // pollen and petals
+    GD.parts.forEach(p=>{ctx.globalAlpha=Math.max(0,p.life);ctx.fillStyle=p.c;if(p.pet){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.beginPath();ctx.ellipse(0,0,p.r*1.6,p.r*.8,0,0,7);ctx.fill();ctx.restore();}else{ctx.globalCompositeOperation='lighter';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill();ctx.globalCompositeOperation='source-over';}});ctx.globalAlpha=1;
+    // butterflies
+    GD.bf.forEach(b=>{const f=Math.abs(Math.sin(t*14+b.k*2)),dx=b.tx-b.x,rot=Math.atan2(b.ty-b.y,dx)*.2;ctx.save();ctx.translate(b.x,b.y);ctx.rotate(rot);[-1,1].forEach(sd=>{ctx.fillStyle=b.c;ctx.globalAlpha=.92;ctx.beginPath();ctx.ellipse(sd*7*f,-4,9*f+1,12,sd*.5,0,7);ctx.fill();ctx.fillStyle='rgba(255,255,255,.55)';ctx.beginPath();ctx.ellipse(sd*6*f,6,6*f+.5,8,-sd*.4,0,7);ctx.fill();});ctx.globalAlpha=1;ctx.fillStyle='#2b1020';ctx.fillRect(-1.2,-9,2.4,18);ctx.restore();});
+    drawSkeleton(hands,'#ffd0b0',.18);
+  }
+};
+
 // ================= menu background =================
 const stars=[];for(let i=0;i<160;i++)stars.push({x:Math.random(),y:Math.random(),s:Math.random()*1.6+.3,p:Math.random()*7,v:.2+Math.random()});
 function drawMenu(t){
@@ -882,7 +955,7 @@ function drawMenu(t){
 }
 
 // ================= flow =================
-let mode=null;const MODES={tree,fog,orb,scan,frame:fwin,piano};
+let mode=null;const MODES={tree,fog,orb,scan,frame:fwin,piano,garden};
 function go(name){audio();mode=MODES[name];document.body.className='m-'+name;$('#menu').classList.add('off');$('#hud').classList.add('on');$('#legend').classList.add('on');$('#title').textContent=mode.name;mode.layout();mode.enter();startCamera();}
 function goMenu(){if(!mode)return;mode.exit&&mode.exit();mode=null;document.body.className='';$('#seeing').style.display='none';$('#menu').classList.remove('off');$('#hud').classList.remove('on');$('#legend').classList.remove('on');}
 document.querySelectorAll('.card').forEach(b=>b.onclick=()=>go(b.dataset.mode));
