@@ -4,7 +4,7 @@
 
 More of my work → [hubarahman2001-lab.github.io/portfolio](https://hubarahman2001-lab.github.io/portfolio/)
 
-Eight small spells you cast with your hands, in one page. Open it, pick one, allow the camera and hold your hand up.
+Ten small spells you cast with your hands, in one page. Open it, pick one, allow the camera and hold your hand up.
 
 | Mode | How it works |
 | --- | --- |
@@ -16,6 +16,8 @@ Eight small spells you cast with your hands, in one page. Open it, pick one, all
 | **Finger Garden** | Hold your fingers up and a flower blooms on every extended fingertip, growing a stem from the ground. Pinch to plant a flower that stays; make a fist to clear the garden in a burst of petals. Butterflies drift to the blooms. No camera: hold the mouse to bloom, double-click to plant, right-click to clear. |
 | **Air Drawing Wall** | Point one finger and write on a glowing wall. Four brushes: neon, rainbow, chalk and ember. Snap to switch brush, make a fist to wipe the wall clean. No camera: drag the mouse, right-click to wipe. |
 | **Mood Effects** | Your hand changes the scene around you, like the webcam effect reels. Fist: a glass of lemonade and lemons raining down. Open palm: soft clouds drift around your hand. Peace sign: a burst of sparkles from your fingertips. One finger: light snow. No camera: hold the mouse button and tap the pill to switch effect. |
+| **Liquid Hands** | Glowing liquid that follows your hands. Open palm: pour and stir. Pinch: a steady stream. Fist: pull it into a ball, open your hand to burst it. The pill switches colours (Ocean, Ember, Aurora). |
+| **Flying Swords** | Five glowing swords circle your hand. Point, or flick your hand fast, to fire them in a fan; they fly back to you. A fist pulls them in tight and spins them faster. The pill switches the glow (Ice, Gold, Rose). |
 
 **Scan my hands** (on the first page): hold each gesture for two seconds (open palm, fist, point, snap position, heart) and the tracking tunes itself to your hands. The scan is saved on your device, and every game shows a live "Seeing:" label so you can tell which gesture it reads.
 
