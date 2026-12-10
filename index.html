@@ -58,9 +58,10 @@ h1 i{color:#c9b8ff}
 .chip.act{border-color:var(--acc,#fff);color:#fff;background:rgba(255,255,255,.1)}
 #toast{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);font-size:clamp(26px,4vw,42px);text-align:center;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.8);opacity:0;transition:opacity .6s;pointer-events:none;max-width:90vw}
 #toast.on{opacity:1}
-body.m-tree #toast{top:17%}
+body.m-tree #toast{top:auto;bottom:84px;transform:translateX(-50%);font-size:clamp(20px,2.6vw,30px)}
+.rs{display:none}body.m-tree .rs{display:inline}body.m-tree #reset{width:auto;padding:0 14px}
 #toast small{display:block;margin-top:10px;font:12px/1.6 "JetBrains Mono",monospace;color:#c8cce0;letter-spacing:.04em}
-@media (max-width:760px){#legend{gap:6px}#legend .chip{font-size:0;gap:0;padding:8px}#stxt{display:none}#status{width:38px;padding:0;justify-content:center}#breathe{font-size:0;gap:0;width:38px;padding:0;justify-content:center}#palbtn b{display:none}#palbtn{width:38px;padding:0;justify-content:center}.cards{grid-template-columns:1fr;gap:10px}.card{padding:16px 16px 14px;display:grid;grid-template-columns:52px 1fr;column-gap:14px;align-items:start}.card svg.ic{width:48px;height:48px;margin:0;grid-row:span 3}.card .t{font-size:28px}.card .g{display:none}#title{font-size:18px}}
+@media (max-width:760px){#title{display:none}#legend{gap:6px}#legend .chip{font-size:0;gap:0;padding:8px}#stxt{display:none}#status{width:38px;padding:0;justify-content:center}#breathe{font-size:0;gap:0;width:38px;padding:0;justify-content:center}#palbtn b{display:none}#palbtn{width:38px;padding:0;justify-content:center}.cards{grid-template-columns:1fr;gap:10px}.card{padding:16px 16px 14px;display:grid;grid-template-columns:52px 1fr;column-gap:14px;align-items:start}.card svg.ic{width:48px;height:48px;margin:0;grid-row:span 3}.card .t{font-size:28px}.card .g{display:none}#title{font-size:18px}}
 @media (prefers-reduced-motion:reduce){.card,.pill{transition:none}}
 </style>
 </head>
@@ -104,7 +105,7 @@ body.m-tree #toast{top:17%}
   <span class="pill" id="status"><i></i><b id="stxt">Starting</b></span>
   <button class="pill hide" id="breathe" aria-label="Hold to breathe on the mirror"><svg viewBox="0 0 16 16" fill="none"><path d="M2 6h7a2 2 0 1 0-2-2M2 10h10a2 2 0 1 1-2 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Hold to breathe</button>
   <button class="pill hide" id="palbtn" aria-label="Change orb colours"><svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.6"/><path d="M8 2a6 6 0 0 1 0 12" fill="currentColor"/></svg><b id="palname">Aurora</b></button>
-  <button class="pill ico" id="reset" aria-label="Start again"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8a5 5 0 1 0 1.5-3.5M3 2.5v3h3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button class="pill ico" id="reset" aria-label="Start again"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8a5 5 0 1 0 1.5-3.5M3 2.5v3h3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><b class="rs">Start over</b></button>
   <button class="pill ico" id="snd" aria-label="Sound on or off"><svg viewBox="0 0 16 16" fill="none"><path d="M2.5 6h2.5L8.5 3v10L5 10H2.5z" fill="currentColor"/><path id="sndw" d="M11 5.5c1.2 1.4 1.2 3.6 0 5M12.8 3.8c2.2 2.4 2.2 6 0 8.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
 </div>
 <div id="legend"></div>
@@ -198,7 +199,7 @@ function readHands(rect,dt){
     // a snap: thumb and middle finger touch, then flick apart quickly
     if(midPinch){if(!M.mp)M.mpT=now;M.mp=true;}
     let snap=false;if(!midPinch&&M.mp){M.mp=false;snap=now-M.mpT<650&&now-M.mpT>40;}
-    const hand={key,pts:P,size,ext,center:{x:(P[0].x+P[5].x+P[9].x+P[13].x+P[17].x)/5,y:(P[0].y+P[5].y+P[9].y+P[13].y+P[17].y)/5},tip:P[8],snapEdge:snap};
+    const hand={key,pts:P,size,ext,exts,center:{x:(P[0].x+P[5].x+P[9].x+P[13].x+P[17].x)/5,y:(P[0].y+P[5].y+P[9].y+P[13].y+P[17].y)/5},tip:P[8],snapEdge:snap};
     const tv=M.lt?{x:(P[8].x-M.lt.x)/Math.max(dt,.001),y:(P[8].y-M.lt.y)/Math.max(dt,.001)}:{x:0,y:0};M.lt={x:P[8].x,y:P[8].y};
     M.tsp=lerp(M.tsp||0,Math.hypot(tv.x,tv.y)/size,clamp(dt*8,0,1));hand.tipSpeed=M.tsp;
     const cv2=M.lc?{x:(hand.center.x-M.lc.x)/Math.max(dt,.001)}:{x:0};M.lc={x:hand.center.x};M.csx=lerp(M.csx||0,cv2.x/size,clamp(dt*8,0,1));hand.palmVX=M.csx;
@@ -277,17 +278,17 @@ const T={},KQ=[];
 addEventListener('keydown',e=>{if(!e.repeat)KQ.push(e.key.toLowerCase());});
 // a little reindeer drawn on the character grid (my own drawing)
 const DEER=['   #  #   #  #      ','    # # # #  #      ','     ###  ###       ','      ##  #         ','      ####          ','    ######          ','      ###           ','      ############# ','     ###############','      ############  ','      ##  ##   ## # ','      #    #   #    ','      #    #   #    ','      #    #   #    ','     ##   ##  ##    '];
-const STEPS=[['Draw circles in the air','with one finger to grow the tree'],['Point up and hold','for the star and ornaments'],['Snap your fingers','to switch on the lights, one row per snap'],['Show both palms','for rainbow lights and a present'],['Make a heart','with both hands'],['Wave to make it sparkle','make a fist to start over']];
+const STEPS=[['Show your palm','to grow the tree'],['Draw circles with one finger','each circle lights another row'],['Snap your fingers','for the star (snap again for ornaments)'],['Show both palms','for rainbow lights and a present'],['Make a heart','with both hands'],['Wave to make it sparkle','or press Start over']];
 const tree={
   name:'The Tree',acc:'#5dffa0',
   layout(){
-    const port=H>W*1.05;
-    T.cam={x:0,y:0,w:W,h:Math.round(H*(port?.34:.36))};
-    T.scn={x:0,y:T.cam.h,w:W,h:H-T.cam.h};
+    const cw0=Math.round(W<700?W*.4:Math.min(340,W*.24)),chh=Math.round(cw0*9/16);
+    T.cam={x:W-cw0-16,y:64,w:cw0,h:chh};
+    T.scn={x:0,y:0,w:W,h:H};
     const ch=clamp(Math.round(T.scn.h/62),7,12),cw=Math.round(ch*.78);T.cw=cw;T.ch=ch;buildAtlas(cw,ch);
     T.cols=Math.floor(T.scn.w/cw);T.rows=Math.floor(T.scn.h/ch);
     T.ox=Math.round((T.scn.x+(T.scn.w-T.cols*cw)/2)*DPR);T.oy=Math.round(T.scn.y*DPR);
-    const top=Math.round(T.rows*.1),base=Math.round(T.rows*.84),cx=Math.round(T.cols/2);
+    const top=Math.round(T.rows*.15),base=Math.round(T.rows*.84),cx=Math.round(T.cols/2);
     const halfW=Math.min(T.cols*.44,(base-top)*ch*.5/cw);
     Object.assign(T,{top,base,cx,halfW,tiers:5});
     T.cells=[];const th=(base-top)/T.tiers;
@@ -309,46 +310,56 @@ const tree={
     T.sky=[];for(let i=0;i<T.cols*T.rows*.012;i++)T.sky.push({c:Math.floor(Math.random()*T.cols),r:Math.floor(Math.random()*T.rows*.8),sp:.5+Math.random()*2,ph:Math.random()*7});
     T.ground=[];for(let r=base+1;r<T.rows;r++){const depth=(r-base)/Math.max(1,T.rows-base);for(let c=0;c<T.cols;c++){const n=hash(c,r,21);if(n<.45+depth*.3){const g=n<.12?'=':n<.3?'-':n<.38?'_':'.';T.ground.push({c,r,g,v:Math.floor(hash(c,r,23)*3+depth*2),n:hash(c,r,29)});}}}
   },
-  enter(){KQ.length=0;Object.assign(T,{growth:0,grow:0,star:0,lit:0,rainbow:0,gift:0,deer:0,orns:[],snow:[],spark:[],trail:[],step:-1,clearT:0,waveT:0,stepT:0});
-    legend([['grow','point','Circle a finger · grow'],['star','point','Point up · star'],['snap','snap','Snap · lights'],['two','palms','Two palms · rainbow'],['heart','heart','Heart · reindeer'],['wave','palm','Wave · sparkle'],['fist','fist','Fist · start over']],this.acc);
+  enter(){KQ.length=0;Object.assign(T,{growth:0,grow:0,star:0,starOn:false,lit:0,rainbow:0,gift:0,deer:0,orns:[],snow:[],spark:[],trail:[],path:[],swept:0,lastAng:null,heartT:0,step:-1,waveT:0});
+    legend([['grow','palm','Palm · grow'],['lights','point','Circle a finger · lights'],['star','snap','Snap · star'],['two','palms','Both palms · rainbow'],['heart','heart','Heart · reindeer'],['wave','palm','Wave · sparkle']],this.acc);
     this.say(0);},
-  say(i){if(i<=T.step)return;T.step=i;const st=STEPS[i];toast(st[0],st[1]+(camOn?'':'<br>(mouse: drag to grow, hold still for the star, keys S / P / H / W, right-click to clear)'),4200);},
+  say(i){if(i<=T.step)return;T.step=i;const st=STEPS[i];toast(st[0],st[1]+(camOn?'':'<br>(no camera: hold the mouse to grow, keys L lights, S star, P palms, H heart, W wave)'),4200);},
   toScene(p){return{c:(p.x-T.cam.x)/T.cam.w*T.cols,r:(p.y-T.cam.y)/T.cam.h*T.rows*.8};},
   update(dt,hands){
-    const now=performance.now()/1000,keys=KQ.splice(0);
-    const pts=hands.filter(h=>h.point),open=hands.filter(h=>h.open);
-    // 1. circles: a pointing finger that keeps moving grows the tree, and leaves a dotted trail in the sky
-    let growing=false,still=false;
-    pts.forEach(h=>{if(h.tipSpeed>.75){growing=true;const q=this.toScene(h.tip);T.trail.push({c:q.c,r:q.r,t:now});}else if(h.pointT>.6)still=true;});
-    if(growing&&T.clearT<=0){T.growth=Math.min(1,T.growth+dt*.1);}
+    const now=performance.now()/1000,keys=KQ.splice(0),ready=T.growth>=.98;
+    const open=hands.filter(h=>h.open),pts=hands.filter(h=>h.point);
+    // 1. an open palm grows the tree
+    const growing=(open.length>=1||keys.includes('g')||(MS.down&&!camOn))&&T.growth<1;
+    if(growing)T.growth=Math.min(1,T.growth+dt*.13);
     T.grow=lerp(T.grow,growing?1:0,clamp(dt*5,0,1));
-    T.trail=T.trail.filter(p=>now-p.t<1.2);
     if(T.growth>=1)this.say(1);
-    // 2. point up and hold: the star, then ornaments
-    if((still||keys.includes('t'))&&T.growth>=.98){T.star=Math.min(1,T.star+dt*1.5);
-      if(T.star>=1&&T.orns.length<46&&Math.random()<dt*7){const c=T.cells.filter(k=>!k.garland&&k.h>.04&&k.h<.95);const k=c[Math.floor(Math.random()*c.length)];T.orns.push({c:k.c,r:k.r,hue:Math.random()<.65?0:1,t:0});if(T.orns.length%4===0)tone(1300+Math.random()*400,.25,'triangle',.04);}}
-    if(T.star>=1&&T.orns.length>10)this.say(2);
-    // 3. snap: one more row of lights
-    if((hands.some(h=>h.snapEdge)||keys.includes('s'))&&T.growth>=.98){if(T.lit<T.tiers){T.lit++;chime(520+T.lit*90);}if(T.lit>=2)this.say(3);}
-    // 4. two palms: rainbow lights and a present
-    if((open.length>=2||keys.includes('p'))&&T.growth>=.98){T.rainbow=Math.min(1,T.rainbow+(keys.includes('p')?1:dt*.9));T.lit=T.tiers;if(T.rainbow>.6&&!T.gift){T.gift=.001;chime(780);}if(T.rainbow>=1)this.say(4);}
-    // 5. heart: index tips touching and thumb tips touching, both hands
-    let heart=keys.includes('h');
-    if(hands.length>=2&&hands[0].pts&&hands[1].pts){const[a,b]=hands,sz=(a.size+b.size)/2;if(dist(a.pts[8],b.pts[8])<sz*.55&&dist(a.pts[4],b.pts[4])<sz*.55&&a.pts[8].y<a.pts[4].y&&!a.fist&&!b.fist)heart=true;}
-    if(heart&&T.growth>=.98&&!T.deer){T.deer=.001;[660,880,1100].forEach((f,i)=>tone(f,.6,'sine',.06,i*.12));}
+    // 2. circles drawn with one finger switch on the lights, one row per full circle
+    let circling=false;
+    const h1=pts[0];
+    if(h1){const q=this.toScene(h1.tip);T.trail.push({c:q.c,r:q.r,t:now});T.path.push({x:h1.tip.x,y:h1.tip.y,t:now});}
+    T.path=T.path.filter(p=>now-p.t<.9);T.trail=T.trail.filter(p=>now-p.t<1.2);
+    if(h1&&T.path.length>6){let cx=0,cy=0;T.path.forEach(p=>{cx+=p.x;cy+=p.y;});cx/=T.path.length;cy/=T.path.length;
+      const p=h1.tip,rad=Math.hypot(p.x-cx,p.y-cy),ang=Math.atan2(p.y-cy,p.x-cx);
+      if(rad>h1.size*.12&&T.lastAng!=null){let d=ang-T.lastAng;if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;T.swept+=d;circling=Math.abs(d)>.02;}
+      T.lastAng=ang;}else{T.lastAng=null;T.swept*=.9;}
+    if((Math.abs(T.swept)>=Math.PI*1.8||keys.includes('l'))&&ready){T.swept=0;if(T.lit<T.tiers){T.lit++;chime(520+T.lit*90);}}
+    if(T.lit>=2)this.say(2);
+    // 3. a snap puts the star on top; more snaps hang ornaments
+    if((hands.some(h=>h.snapEdge)||keys.includes('s'))&&ready){
+      if(T.star<1&&!T.starOn){T.starOn=true;[880,1320,1760].forEach((f,i)=>tone(f,.7,'sine',.06,i*.08));}
+      else for(let i=0;i<8&&T.orns.length<46;i++){const c=T.cells.filter(k=>!k.garland&&k.h>.04&&k.h<.95);const k=c[Math.floor(Math.random()*c.length)];T.orns.push({c:k.c,r:k.r,hue:Math.random()<.65?0:1,t:0});}
+      if(T.orns.length)tone(1300,.25,'triangle',.04);}
+    if(T.starOn)T.star=Math.min(1,T.star+dt*1.6);
+    if(T.star>=1)this.say(3);
+    // 4. both palms: rainbow lights and a present
+    if((open.length>=2||keys.includes('p'))&&ready){T.rainbow=Math.min(1,T.rainbow+(keys.includes('p')?1:dt*.9));T.lit=Math.max(T.lit,T.tiers);if(T.rainbow>.6&&!T.gift){T.gift=.001;chime(780);}if(T.rainbow>=1)this.say(4);}
+    // 5. heart: index tips touching at the top, thumb tips touching below, middle fingers folded, held for a moment
+    let heartNow=false;
+    if(hands.length>=2&&hands[0].pts&&hands[1].pts){const[a,b]=hands,sz=(a.size+b.size)/2,ia=a.pts[8],ib=b.pts[8],ta=a.pts[4],tb=b.pts[4];
+      const tipsTouch=dist(ia,ib)<sz*.38,thumbsTouch=dist(ta,tb)<sz*.38,gap=((ta.y+tb.y)-(ia.y+ib.y))/2>sz*.55,midFold=!(a.exts&&a.exts[1])&&!(b.exts&&b.exts[1]),apart=dist(a.pts[12],b.pts[12])>sz*.3;
+      heartNow=tipsTouch&&thumbsTouch&&gap&&midFold&&apart;}
+    T.heartT=heartNow?T.heartT+dt:0;
+    if((T.heartT>.6||keys.includes('h'))&&ready&&!T.deer){T.deer=.001;[660,880,1100].forEach((f,i)=>tone(f,.6,'sine',.06,i*.12));}
     if(T.deer>=1)this.say(5);
     // 6. wave: a quick side-to-side open palm throws sparkles
-    if((open.some(h=>Math.abs(h.palmVX)>2.2)||keys.includes('w'))&&now-T.waveT>.35&&T.growth>.3){T.waveT=now;for(let i=0;i<70;i++){const a=-Math.PI*(.1+.8*Math.random()),sp=8+Math.random()*26;T.spark.push({x:T.cx+(Math.random()-.5)*T.halfW*.8,y:T.top+Math.random()*(T.base-T.top)*.4,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1.2+Math.random()*1.2});}noiseBurst(.5,.06,3000);}
-    // 7. fist (held) starts over
-    if((hands.some(h=>h.fistT>.55)||keys.includes('c'))&&T.growth>0&&T.clearT<=0){T.clearT=.7;noiseBurst(.7,.1,800);}
-    if(T.clearT>0){T.clearT-=dt;const f=Math.max(0,T.clearT/.7);T.growth=Math.min(T.growth,f);T.star=Math.min(T.star,f);T.rainbow=0;T.lit=0;T.gift=0;T.deer=0;T.orns=[];if(T.clearT<=0){T.growth=0;T.step=-1;this.say(0);}}
+    if((open.some(h=>Math.abs(h.palmVX)>2.4)||keys.includes('w'))&&now-T.waveT>.35&&T.growth>.3){T.waveT=now;for(let i=0;i<70;i++){const a=-Math.PI*(.1+.8*Math.random()),sp=8+Math.random()*26;T.spark.push({x:T.cx+(Math.random()-.5)*T.halfW*.8,y:T.top+Math.random()*(T.base-T.top)*.4,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1.2+Math.random()*1.2});}noiseBurst(.5,.06,3000);}
     // animations
     if(T.gift>0)T.gift=Math.min(1,T.gift+dt*2);if(T.deer>0)T.deer=Math.min(1,T.deer+dt*.9);
     T.orns.forEach(o=>o.t=Math.min(1,o.t+dt*3));
     T.spark.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=9*dt;p.life-=dt;});T.spark=T.spark.filter(p=>p.life>0);
     const rate=8*dt*(T.cols/120);for(let i=0;i<rate;i++)if(Math.random()<rate-i)T.snow.push({x:Math.random()*T.cols,y:-1,vy:3+Math.random()*5});
     T.snow.forEach(q=>{q.y+=q.vy*dt;q.x+=Math.sin(q.y*.3+q.vy)*dt;});T.snow=T.snow.filter(q=>q.y<T.rows);
-    lit({grow:growing,star:still&&T.growth>=.98,snap:hands.some(h=>h.snapEdge),two:open.length>=2,heart,wave:now-T.waveT<.4,fist:hands.some(h=>h.fist)});
+    lit({grow:growing,lights:circling,star:hands.some(h=>h.snapEdge),two:open.length>=2,heart:heartNow,wave:now-T.waveT<.4});
   },
   draw(hands){
     ctx.setTransform(1,0,0,1,0,0);
@@ -389,13 +400,12 @@ const tree={
     T.spark.forEach(p=>cell(p.x,p.y,p.life>1?'*':'.',PAL.snow+(p.life>.8?3:2)));
     T.snow.forEach(q=>cell(q.x,q.y,'.',PAL.snow+1));
     if(FILTER_OK&&T.growth>0){const bx=T.ox+(T.cx-T.halfW-8)*TW,by=T.oy+(T.top-10)*TH,bw=(T.halfW*2+16)*TW,bh=(T.base-T.top+14)*TH;ctx.save();ctx.globalCompositeOperation='lighter';ctx.filter=`blur(${Math.round(5*DPR)}px)`;ctx.globalAlpha=.3+.4*T.rainbow;ctx.drawImage(cv,bx,by,bw,bh,bx,by,bw,bh);ctx.restore();}
-    // camera band on top with glowing hand lines, like the video
+    // small camera window in the corner, with glowing hand lines
     ctx.setTransform(DPR,0,0,DPR,0,0);
-    ctx.fillStyle='#000';ctx.fillRect(T.cam.x,T.cam.y,T.cam.w,T.cam.h);
-    drawCam(T.cam,'saturate(.9)');
-    drawSkeleton(hands,'#ffffff',.92,T.cam);
-    const fg=ctx.createLinearGradient(0,T.cam.h-36,0,T.cam.h);fg.addColorStop(0,'rgba(6,8,14,0)');fg.addColorStop(1,'rgba(6,8,14,.95)');ctx.fillStyle=fg;ctx.fillRect(0,T.cam.h-36,W,36);
-    if(!camOn){ctx.fillStyle='#8a90ad';ctx.font='12px "JetBrains Mono",monospace';ctx.textAlign='center';ctx.fillText('No camera: drag with the mouse to grow the tree',W/2,T.cam.h/2);}
+    const cr=T.cam;ctx.save();ctx.beginPath();ctx.roundRect(cr.x,cr.y,cr.w,cr.h,14);ctx.fillStyle='#000';ctx.fill();ctx.clip();
+    drawCam(cr,'saturate(.9)');drawSkeleton(hands,'#ffffff',.92,cr);
+    if(!camOn){ctx.fillStyle='#8a90ad';ctx.font='11px "JetBrains Mono",monospace';ctx.textAlign='center';ctx.fillText('no camera',cr.x+cr.w/2,cr.y+cr.h/2);}
+    ctx.restore();ctx.strokeStyle='rgba(220,226,255,.25)';ctx.lineWidth=1;ctx.beginPath();ctx.roundRect(cr.x+.5,cr.y+.5,cr.w-1,cr.h-1,14);ctx.stroke();
   }
 };
 

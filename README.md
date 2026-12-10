@@ -8,11 +8,11 @@ Three small spells you cast with your hands, in one page. Open it, pick one, all
 
 | Mode | How it works |
 | --- | --- |
-| **The Tree** | A glowing tree made of tiny characters, built step by step: draw circles in the air with one finger to grow it, point up and hold for the star and ornaments, snap your fingers to light one row at a time, show both palms for rainbow lights and a present, make a heart for a reindeer, wave for sparkles, and make a fist to start over. |
+| **The Tree** | A glowing tree made of tiny characters, built step by step: show your palm to grow it, draw circles with one finger to light it row by row, snap your fingers for the star (snap again for ornaments), show both palms for rainbow lights and a present, make a heart for a reindeer, wave for sparkles. A Start over button clears it. The camera sits in a small window in the corner. |
 | **Fog Mirror** | Your camera becomes a bathroom mirror. Blow into the microphone (or hold the Breathe button / space bar) to fog it up, wipe it clear with an open palm, write with one finger. Drips run down where you wipe. |
 | **Spirit Orb** | Hold both palms up, facing each other, and a spinning orb of light forms between them. Move your hands apart to make it bigger, close your fists or clap to release it in a burst. Three colour themes. |
 
-No camera? The mouse stands in for a hand: drag to grow the tree, hold still for the star, keys S (snap), P (palms), H (heart), W (wave), right-click to start over; hold the button to wipe the mirror or hold the orb.
+No camera? The mouse stands in for a hand: hold the button to grow the tree, keys L (lights), S (star), P (palms), H (heart), W (wave); hold the button to wipe the mirror or hold the orb.
 
 ## Private by design
 
