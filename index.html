@@ -33,7 +33,7 @@ h1 i{color:#c9b8ff}
 .card .d{margin-top:8px;font-size:12px;line-height:1.6;color:var(--dim)}
 .card .g{margin-top:14px;display:flex;gap:6px;flex-wrap:wrap}
 .card .g span{font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:99px;border:1px solid var(--line);color:#c8cce0}
-.c-tree{--acc:#5dffa0;--glow:#22c46a}.c-fog{--acc:#bfe3ff;--glow:#7fb6e8}.c-orb{--acc:#b69bff;--glow:#7b5cff}.c-frame{--acc:#ff8fb1;--glow:#e6457a}.c-piano{--acc:#ffc857;--glow:#e69a00}.c-garden{--acc:#ff9a7a;--glow:#e5532b}
+.c-tree{--acc:#5dffa0;--glow:#22c46a}.c-fog{--acc:#bfe3ff;--glow:#7fb6e8}.c-orb{--acc:#b69bff;--glow:#7b5cff}.c-frame{--acc:#ff8fb1;--glow:#e6457a}.c-piano{--acc:#ffc857;--glow:#e69a00}.c-garden{--acc:#ff9a7a;--glow:#e5532b}.c-wall{--acc:#a78bff;--glow:#6c4bff}
 .foot{font-size:11px;color:#5d6280;text-align:center;line-height:1.7}
 /* hud */
 #hud{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;gap:10px;padding:max(14px,env(safe-area-inset-top)) 16px 0;pointer-events:none;opacity:0;transition:opacity .4s}
@@ -87,7 +87,7 @@ body.m-tree #toast{top:auto;bottom:84px;transform:translateX(-50%);font-size:cla
   <div>
     <div class="kick" style="text-align:center">Webcam · hands · a little magic</div>
     <h1 class="serif">Gesture <i>Studio</i></h1>
-    <p class="sub">Six small spells you cast with your hands. Pick one, allow the camera, and hold your hand up so it can see you.</p>
+    <p class="sub">Seven small spells you cast with your hands. Pick one, allow the camera, and hold your hand up so it can see you.</p>
   </div>
   <div class="cards">
     <button class="card c-tree" data-mode="tree" aria-label="Open the Christmas tree">
@@ -125,6 +125,12 @@ body.m-tree #toast{top:auto;bottom:84px;transform:translateX(-50%);font-size:cla
       <div class="t serif">Finger Garden</div>
       <div class="d">Hold your fingers up and flowers bloom from every fingertip. Pinch to plant one that stays, make a fist to clear the garden.</div>
       <div class="g"><span>Fingers bloom</span><span>Pinch plants</span><span>Butterflies come</span></div>
+    </button>
+    <button class="card c-wall" data-mode="wall" aria-label="Open the air drawing wall">
+      <svg class="ic" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M10 44c8-22 14 6 22-12s14-8 22-14" stroke="#a78bff" stroke-width="9" opacity=".25"/><path d="M10 44c8-22 14 6 22-12s14-8 22-14" stroke="#c8b8ff" stroke-width="4"/><path d="M10 44c8-22 14 6 22-12s14-8 22-14" stroke="#fff" stroke-width="1.6"/><circle cx="54" cy="18" r="4" fill="#fff"/></svg>
+      <div class="t serif">Air Drawing Wall</div>
+      <div class="d">Point one finger and write on a glowing wall. Four brushes: neon, rainbow, chalk and ember. Snap to switch, make a fist to wipe it clean.</div>
+      <div class="g"><span>Point to draw</span><span>Snap for a brush</span><span>Fist wipes</span></div>
     </button>
   </div>
   <button class="scanbtn" id="scanbtn" aria-label="Scan my hands">
@@ -626,7 +632,7 @@ function drawBurst(b,P){const k=b.t/1.4,fade=1-k;
 function hum(o){if(muted||!audio()){stopHum(o);return;}if(!o.hum&&o.vis>.05){const os=AC.createOscillator(),o2=AC.createOscillator(),f=AC.createBiquadFilter(),g=AC.createGain();os.type='sawtooth';o2.type='sine';f.type='lowpass';f.frequency.value=500;g.gain.value=0;os.connect(f);o2.connect(f);f.connect(g);g.connect(master);os.start();o2.start();o.hum={os,o2,f,g};}
   if(o.hum){const t=AC.currentTime;o.hum.os.frequency.setTargetAtTime(70+o.c*120,t,.1);o.hum.o2.frequency.setTargetAtTime(140+o.c*260,t,.1);o.hum.f.frequency.setTargetAtTime(300+o.c*1400,t,.1);o.hum.g.gain.setTargetAtTime(o.vis*.05*(.3+o.c),t,.08);}}
 function stopHum(o){if(o&&o.hum){try{o.hum.g.gain.setTargetAtTime(0,AC.currentTime,.05);const h=o.hum;setTimeout(()=>{h.os.stop();h.o2.stop();},200);}catch(e){}o.hum=null;}}
-$('#palbtn').onclick=()=>{if(mode===fwin){nextLook();return;}if(mode===piano){nextVoice();return;}O.pal=(O.pal+1)%OPALS.length;$('#palname').textContent=OPALS[O.pal].name;tone(520+O.pal*120,.3,'triangle',.06);};
+$('#palbtn').onclick=()=>{if(mode===fwin){nextLook();return;}if(mode===piano){nextVoice();return;}if(mode===wall){wlNext();return;}O.pal=(O.pal+1)%OPALS.length;$('#palname').textContent=OPALS[O.pal].name;tone(520+O.pal*120,.3,'triangle',.06);};
 
 // ================= HAND SCAN =================
 // asks for each gesture in turn, measures your hands, and saves thresholds that fit them
@@ -963,6 +969,73 @@ const garden={
   }
 };
 
+// ================= Air Drawing Wall =================
+const WL={cv:document.createElement('canvas'),x:null,pen:{},brush:0,col:0,parts:[]};
+const BRUSHES=['Neon','Rainbow','Chalk','Ember'],NEONS=['#19e8ff','#ff4fd8','#b6ff3b','#ff9a3d','#a78bff'];
+function wlSize(){WL.cv.width=Math.round(W*DPR);WL.cv.height=Math.round(H*DPR);WL.x=WL.cv.getContext('2d');WL.x.setTransform(DPR,0,0,DPR,0,0);WL.x.lineCap='round';WL.x.lineJoin='round';}
+function wlNext(){WL.brush=(WL.brush+1)%BRUSHES.length;$('#palname').textContent=BRUSHES[WL.brush];tone(480+WL.brush*140,.25,'triangle',.06);}
+function wlSeg(a,b,len){
+  const c=WL.x,k=WL.brush;c.globalCompositeOperation='lighter';
+  if(k===0||k===3){
+    const col=k===0?NEONS[WL.col%NEONS.length]:'#ff8a2a';
+    c.strokeStyle=col;c.globalAlpha=.16;c.lineWidth=20;line(c,a,b);c.globalAlpha=.4;c.lineWidth=9;line(c,a,b);
+    c.globalAlpha=.95;c.strokeStyle=k===0?'#ffffff':'#ffe9a8';c.lineWidth=3;line(c,a,b);
+  }else if(k===1){
+    const hue=(len*.35)%360;c.strokeStyle='hsl('+hue+',100%,60%)';c.globalAlpha=.22;c.lineWidth=18;line(c,a,b);c.globalAlpha=.55;c.lineWidth=8;line(c,a,b);c.strokeStyle='#fff';c.globalAlpha=.85;c.lineWidth=2.5;line(c,a,b);
+  }else{
+    c.globalCompositeOperation='source-over';c.fillStyle='#f4f1e6';
+    const d=Math.hypot(b.x-a.x,b.y-a.y),n=Math.max(1,Math.ceil(d/2));
+    for(let i=0;i<n*3;i++){const u=Math.random(),r=Math.random()*6,an=Math.random()*6.283;c.globalAlpha=.25+Math.random()*.5;c.fillRect(lerp(a.x,b.x,u)+Math.cos(an)*r,lerp(a.y,b.y,u)+Math.sin(an)*r,1.6,1.6);}
+  }
+  c.globalAlpha=1;c.globalCompositeOperation='source-over';
+}
+function line(c,a,b){c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke();}
+const wall={
+  name:'Air Drawing Wall',acc:'#a78bff',
+  layout(){wlSize();},
+  enter(){wlSize();WL.pen={};WL.parts=[];$('#palbtn').classList.remove('hide');$('#palbtn').setAttribute('aria-label','Change the brush');$('#palname').textContent=BRUSHES[WL.brush];
+    legend([['draw','point','Point · draw'],['snap','snap','Snap · new brush'],['fist','fist','Fist · wipe the wall']],this.acc);
+    toast('Point to draw','Hold up one finger and write on the wall. No camera? Drag the mouse.',4400);},
+  exit(){$('#palbtn').classList.add('hide');$('#palbtn').setAttribute('aria-label','Change orb colours');},
+  update(dt,hands){
+    let drawing=false;const seen={};
+    hands.forEach(h=>{
+      let pt=null,down=false;
+      if(h.key==='mouse'){pt={x:MS.x,y:MS.y};down=MS.down;}
+      else{pt=h.pts[8];down=h.exts[0]&&!h.exts[1]&&!h.exts[2]&&!h.exts[3];}
+      if(h.snapEdge)wlNext();
+      if(h.fistEdge){WL.x.clearRect(0,0,W,H);tone(180,.4,'triangle',.08);for(let i=0;i<30;i++)WL.parts.push({x:pt.x,y:pt.y,vx:(Math.random()-.5)*400,vy:(Math.random()-.5)*400,l:1,c:NEONS[i%5]});}
+      const id=h.key,o=WL.pen[id]||(WL.pen[id]={x:pt.x,y:pt.y,down:false,len:0});
+      seen[id]=1;const nx=lerp(o.x,pt.x,o.down?.55:1),ny=lerp(o.y,pt.y,o.down?.55:1);
+      if(down){
+        if(!o.down){o.len=0;WL.col++;}
+        else{const a={x:o.x,y:o.y},b={x:nx,y:ny};o.len+=Math.hypot(b.x-a.x,b.y-a.y);wlSeg(a,b,o.len);
+          if(Math.random()<.5)WL.parts.push({x:nx,y:ny,vx:(Math.random()-.5)*80,vy:(Math.random()-.5)*80-20,l:.8,c:WL.brush===3?'#ffb84a':WL.brush===2?'#f4f1e6':NEONS[WL.col%5]});}
+        drawing=true;
+      }
+      o.x=nx;o.y=ny;o.down=down;o.show=true;
+    });
+    Object.keys(WL.pen).forEach(k=>{if(!seen[k])delete WL.pen[k];});
+    WL.parts.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=60*dt;p.l-=dt*1.5;});WL.parts=WL.parts.filter(p=>p.l>0);
+    lit({draw:drawing,fist:hands.some(h=>h.fist)});
+  },
+  draw(hands){
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    const bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#0c0a18');bg.addColorStop(1,'#1b1433');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+    camFull('brightness(.38) saturate(.7)');
+    ctx.strokeStyle='rgba(167,139,255,.06)';ctx.lineWidth=1;const bh=54,bw=120;
+    for(let y=0,r=0;y<H;y+=bh,r++){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();for(let x=(r%2)*bw/2;x<W;x+=bw){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y+bh);ctx.stroke();}}
+    ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(WL.cv,0,0);ctx.restore();ctx.setTransform(DPR,0,0,DPR,0,0);
+    ctx.globalCompositeOperation='lighter';
+    WL.parts.forEach(p=>{ctx.globalAlpha=Math.max(0,p.l);ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,2.2,0,7);ctx.fill();});
+    ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+    Object.keys(WL.pen).forEach(k=>{const o=WL.pen[k],col=WL.brush===3?'#ffb84a':WL.brush===2?'#f4f1e6':NEONS[WL.col%5];
+      ctx.strokeStyle=col;ctx.lineWidth=2;ctx.globalAlpha=o.down?1:.6;ctx.beginPath();ctx.arc(o.x,o.y,o.down?7:15,0,7);ctx.stroke();
+      if(o.down){ctx.fillStyle=col;ctx.beginPath();ctx.arc(o.x,o.y,3,0,7);ctx.fill();}ctx.globalAlpha=1;});
+    drawSkeleton(hands,'#d9ccff',.16);
+  }
+};
+
 // ================= menu background =================
 const stars=[];for(let i=0;i<160;i++)stars.push({x:Math.random(),y:Math.random(),s:Math.random()*1.6+.3,p:Math.random()*7,v:.2+Math.random()});
 function drawMenu(t){
@@ -973,7 +1046,7 @@ function drawMenu(t){
 }
 
 // ================= flow =================
-let mode=null;const MODES={tree,fog,orb,scan,frame:fwin,piano,garden};
+let mode=null;const MODES={tree,fog,orb,scan,frame:fwin,piano,garden,wall};
 function go(name){audio();mode=MODES[name];document.body.className='m-'+name;$('#menu').classList.add('off');$('#hud').classList.add('on');$('#legend').classList.add('on');$('#title').textContent=mode.name;mode.layout();mode.enter();startCamera();}
 function goMenu(){if(!mode)return;mode.exit&&mode.exit();mode=null;document.body.className='';$('#seeing').style.display='none';$('#menu').classList.remove('off');$('#hud').classList.remove('on');$('#legend').classList.remove('on');}
 document.querySelectorAll('.card').forEach(b=>b.onclick=()=>go(b.dataset.mode));

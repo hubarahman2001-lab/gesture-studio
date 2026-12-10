@@ -4,7 +4,7 @@
 
 More of my work → [hubarahman2001-lab.github.io/portfolio](https://hubarahman2001-lab.github.io/portfolio/)
 
-Six small spells you cast with your hands, in one page. Open it, pick one, allow the camera and hold your hand up.
+Seven small spells you cast with your hands, in one page. Open it, pick one, allow the camera and hold your hand up.
 
 | Mode | How it works |
 | --- | --- |
@@ -14,6 +14,7 @@ Six small spells you cast with your hands, in one page. Open it, pick one, allow
 | **Frame Window** | Make a frame with both hands, each hand an L (index finger and thumb out, other fingers curled), one low-left and one high-right. Inside the frame the camera turns into a cartoon face, comic dots, pixels, neon or glitch. Snap to switch look. No camera: drag a box with the mouse. |
 | **Air Piano** | A two-octave piano glows along the bottom of the screen. Touch the keys with your fingertips (up to ten at once) to play notes and chords; keys light up with beams, ripples and sparks. Four sounds: Grand, Glass, Pluck, Synth. Snap or tap the sound button to change. No camera: click and drag across the keys. |
 | **Finger Garden** | Hold your fingers up and a flower blooms on every extended fingertip, growing a stem from the ground. Pinch to plant a flower that stays; make a fist to clear the garden in a burst of petals. Butterflies drift to the blooms. No camera: hold the mouse to bloom, double-click to plant, right-click to clear. |
+| **Air Drawing Wall** | Point one finger and write on a glowing wall. Four brushes: neon, rainbow, chalk and ember. Snap to switch brush, make a fist to wipe the wall clean. No camera: drag the mouse, right-click to wipe. |
 
 **Scan my hands** (on the first page): hold each gesture for two seconds (open palm, fist, point, snap position, heart) and the tracking tunes itself to your hands. The scan is saved on your device, and every game shows a live "Seeing:" label so you can tell which gesture it reads.
 
