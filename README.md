@@ -38,3 +38,6 @@ Open `index.html` from any web server (camera access needs `https://` or `localh
 © 2026 Huba Rahman. All rights reserved. Do not copy, reuse or sell.
 
 This is not open source. See [LICENSE](LICENSE).
+
+## Fonts
+Instrument Serif and JetBrains Mono are bundled in `fonts/` under their own open font licences (see the LICENSE files there); no font is loaded from the internet.
