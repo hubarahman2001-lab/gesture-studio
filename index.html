@@ -688,7 +688,7 @@ function lookFace(x,y,w,h,t,hands){
     ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(X+dx-er*.15,ey+dy-er*.15*bk,er*.14,0,7);ctx.fill();
     ctx.strokeStyle='#14213d';ctx.beginPath();ctx.moveTo(X-er*.9,ey-er*1.45-Math.sin(t*2+sx)*s*.01);ctx.lineTo(X+er*.9,ey-er*1.6+sx*s*.015);ctx.stroke();
     ctx.fillStyle='rgba(255,111,145,.55)';ctx.beginPath();ctx.ellipse(cx+sx*s*.3,cy+s*.1+bob,s*.06,s*.04,0,0,7);ctx.fill();});
-  const open=clamp((h/w-.75)*2,0,1),my=cy+s*.15+bob;
+  const open=clamp((h/w-.95)*2,0,1),my=cy+s*.15+bob;
   if(open>.12){ctx.fillStyle='#14213d';ctx.beginPath();ctx.ellipse(cx,my+s*.04,s*.1,s*(.03+.1*open),0,0,7);ctx.fill();ctx.fillStyle='#ff6f91';ctx.beginPath();ctx.ellipse(cx,my+s*(.04+.07*open),s*.06,s*.03*open+1,0,0,7);ctx.fill();}
   else{ctx.beginPath();ctx.arc(cx,my-s*.06,s*.15,.15*Math.PI,.85*Math.PI);ctx.stroke();}
 }
