@@ -1517,6 +1517,10 @@ const ink={
     ctx.setTransform(DPR,0,0,DPR,0,0);ctx.fillStyle='#f3eee0';ctx.fillRect(0,0,W,H);
     ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(INK.off,0,0,W,H);
     const vg=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.max(W,H)*.75);vg.addColorStop(0,'rgba(120,96,60,0)');vg.addColorStop(1,'rgba(120,96,60,.22)');ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
+    // paper grain + red seal (washi look)
+    if(!INK.grain){const g=document.createElement('canvas');g.width=g.height=160;const gx=g.getContext('2d'),id=gx.createImageData(160,160);for(let i=0;i<id.data.length;i+=4){const v=120+Math.random()*100|0;id.data[i]=v;id.data[i+1]=v-14;id.data[i+2]=v-40;id.data[i+3]=Math.random()<.5?0:26;}gx.putImageData(id,0,0);INK.grain=ctx.createPattern(g,'repeat');}
+    ctx.fillStyle=INK.grain;ctx.fillRect(0,0,W,H);
+    {const sz=Math.max(34,Math.min(W,H)*.055),sx=W-sz-22,sy=H-sz-22;ctx.save();ctx.globalAlpha=.78;ctx.fillStyle='#b3322a';ctx.beginPath();ctx.roundRect(sx,sy,sz,sz,4);ctx.fill();ctx.strokeStyle='#f3eee0';ctx.lineWidth=Math.max(2,sz*.07);ctx.lineCap='round';ctx.beginPath();ctx.moveTo(sx+sz*.3,sy+sz*.28);ctx.lineTo(sx+sz*.7,sy+sz*.28);ctx.moveTo(sx+sz*.5,sy+sz*.28);ctx.lineTo(sx+sz*.5,sy+sz*.74);ctx.moveTo(sx+sz*.3,sy+sz*.52);ctx.lineTo(sx+sz*.7,sy+sz*.52);ctx.stroke();ctx.restore();}
     drawSkeleton(hands,'#2b2118',.22);
     hands.forEach(h=>{const tp=h.key==='mouse'?h.center:h.tip;if(h.point||h.key==='mouse'){ctx.strokeStyle=INKC[INK.col][1];ctx.lineWidth=2;ctx.globalAlpha=.7;ctx.beginPath();ctx.arc(tp.x,tp.y,11,0,7);ctx.stroke();ctx.globalAlpha=1;}});
     // ink choice
