@@ -4,7 +4,7 @@
 
 More of my work → [hubarahman2001-lab.github.io/portfolio](https://hubarahman2001-lab.github.io/portfolio/)
 
-Four small spells you cast with your hands, in one page. Open it, pick one, allow the camera and hold your hand up.
+Five small spells you cast with your hands, in one page. Open it, pick one, allow the camera and hold your hand up.
 
 | Mode | How it works |
 | --- | --- |
@@ -12,6 +12,7 @@ Four small spells you cast with your hands, in one page. Open it, pick one, allo
 | **Fog Mirror** | Your camera becomes a bathroom mirror. Blow into the microphone (or hold the Breathe button / space bar) to fog it up, wipe it clear with an open palm, write with one finger. Drips run down where you wipe. |
 | **Spirit Orb** | Hold both palms up, facing each other, and a spinning orb of light forms between them. Move your hands apart to make it bigger, close your fists or clap to release it in a burst. Three colour themes. |
 | **Frame Window** | Make a frame with both hands, each hand an L (index finger and thumb out, other fingers curled), one low-left and one high-right. Inside the frame the camera turns into a cartoon face, comic dots, pixels, neon or glitch. Snap to switch look. No camera: drag a box with the mouse. |
+| **Air Piano** | A two-octave piano glows along the bottom of the screen. Touch the keys with your fingertips (up to ten at once) to play notes and chords; keys light up with beams, ripples and sparks. Four sounds: Grand, Glass, Pluck, Synth. Snap or tap the sound button to change. No camera: click and drag across the keys. |
 
 **Scan my hands** (on the first page): hold each gesture for two seconds (open palm, fist, point, snap position, heart) and the tracking tunes itself to your hands. The scan is saved on your device, and every game shows a live "Seeing:" label so you can tell which gesture it reads.
 
