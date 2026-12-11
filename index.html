@@ -138,7 +138,7 @@ footer a,.foot a{display:inline-block;padding:14px 6px;margin:-14px -6px}/* tool
     <button class="card c-blades" data-mode="blades" aria-label="Open the flying swords">
       <svg class="ic" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 52L44 12l4 3-30 40z" fill="#9fe7ff" opacity=".25" stroke="#9fe7ff" stroke-width="3"/><path d="M14 50L42 15" stroke="#fff" stroke-width="2"/><path d="M40 8l16 14M10 46l8 8" stroke="#ffd36b" stroke-width="3.4"/><path d="M52 8l1.6 4.4L58 14l-4.4 1.6L52 20l-1.6-4.4L46 14l4.4-1.6z" fill="#fff"/></svg>
       <div class="t serif">Flying Swords</div>
-      <div class="d">A storm of thirty-three glowing swords circles your hand. Flick to throw them all, point and they stream out one by one, squeeze a fist and open it to blow them apart.</div>
+      <div class="d">Two thousand glowing swords move as one flock around your hand. Flick to throw them all, point and they stream out one by one, squeeze a fist and open it to blow them apart.</div>
       <div class="g"><span>Open hand · sword storm</span><span>Point · stream</span><span>Fist · burst</span></div>
     </button>
     <button class="card c-holo" data-mode="holo" aria-label="Open the hologram hand">
@@ -1056,8 +1056,8 @@ const liquid={
 };
 
 // ================= flying swords =================
-const BD={sw:[],pal:0,hv:{},ang:[0,0,0],t:0,idle:{x:0,y:0},fx:[],spr:{},cool:0,fi:0},BDP=[['Ice','#6fe3ff','#eefcff'],['Gold','#ffc94d','#fff4cf'],['Rose','#ff6f9f','#ffe1ec'],['Violet','#a98bff','#efe7ff']];
-const BDN=33,BDR=[[1.3,.5,2.3],[1.8,-.25,-1.7],[2.35,.75,1.2]];
+const BD={sw:[],pal:0,hv:{},ang:[0,0,0],t:0,idle:{x:0,y:0},fx:[],spr:{},cool:0,fi:0},BDP=[['Jade','#4dff7a','#f6ff9a'],['Ice','#6fe3ff','#eefcff'],['Gold','#ffc94d','#fff4cf'],['Rose','#ff6f9f','#ffe1ec'],['Violet','#a98bff','#efe7ff']];
+const BDN=0,BDR=[[1.3,.5,2.3],[1.8,-.25,-1.7],[2.35,.75,1.2]];
 function bdNext(){BD.pal=(BD.pal+1)%BDP.length;$('#palname').textContent=BDP[BD.pal][0];tone(460+BD.pal*150,.25,'triangle',.06);}
 function bdInit(){BD.sw=[];for(let i=0;i<BDN;i++){const r=i%3;BD.sw.push({st:'orbit',x:W/2,y:H/2,vx:0,vy:0,a:0,r,ph:Math.floor(i/3)/(BDN/3)*6.283+r*.7,i,d:0,tr:[],life:0,z:0});}BD.idle={x:W/2,y:H/2};BD.fx=[];}
 // one detailed sword picture per colour, drawn once and reused
@@ -1084,11 +1084,41 @@ function bdSprite(p){
 }
 function bdSpark(x,y,n,col,sp){for(let i=0;i<n;i++){const a=Math.random()*6.283,v=(.3+Math.random())*(sp||260);BD.fx.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:.5+Math.random()*.5,c:col});}}
 const wrapA=a=>Math.atan2(Math.sin(a),Math.cos(a));
+
+// the swarm: thousands of thin glowing swords that act as one flock
+const SWN=innerWidth<700?1300:2200,SW={x:new Float32Array(SWN),y:new Float32Array(SWN),vx:new Float32Array(SWN),vy:new Float32Array(SWN),a:new Float32Array(SWN),f:new Float32Array(SWN),th:new Float32Array(SWN),ph:new Float32Array(SWN),jr:new Float32Array(SWN),sd:new Float32Array(SWN),path:{},was:{},cool:0,t:0,ready:false};
+function swInit(){for(let i=0;i<SWN;i++){SW.ph[i]=Math.acos(1-2*(i+.5)/SWN);SW.th[i]=i*2.39996;SW.jr[i]=.92+Math.random()*.08;SW.sd[i]=Math.random();SW.x[i]=W/2+(Math.random()-.5)*60;SW.y[i]=H/2+(Math.random()-.5)*60;SW.vx[i]=SW.vy[i]=0;SW.f[i]=0;}SW.ready=true;}
+function swUpdate(dt,H0){
+  if(!SW.ready)swInit();SW.t+=dt;SW.cool=Math.max(0,SW.cool-dt);
+  const idle={c:BD.idle,sz:120,h:{open:true},o:{vx:0,vy:0},dir:{x:0,y:-1},spd:0},Q=H0.length?H0:[idle],nH=Q.length;
+  Q.forEach(q=>{const k=q.h.key||'idle',p=SW.path[k]||(SW.path[k]=[]),t=q.h.point&&q.h.tip?q.h.tip:q.c;p.push({x:t.x,y:t.y});if(p.length>170)p.shift();});
+  // fist opening throws every sword outward; a quick flick sends them flying as a volley
+  Q.forEach((q,hi)=>{const key=q.h.key||'idle',was=SW.was[key];SW.was[key]=!!q.h.fist;
+    if(was&&!q.h.fist){for(let i=hi;i<SWN;i+=nH){const dx=SW.x[i]-q.c.x,dy=SW.y[i]-q.c.y,d=Math.hypot(dx,dy)||1,v=500+Math.random()*1100;SW.vx[i]+=dx/d*v;SW.vy[i]+=dy/d*v;SW.f[i]=.9;}tone(180,.5,'sawtooth',.04);}
+    else if(!q.h.fist&&!q.h.point&&q.spd>12&&SW.cool<=0){const m=Math.hypot(q.o.vx,q.o.vy)||1,ba=Math.atan2(q.o.vy/m,q.o.vx/m);SW.cool=1.1;
+      for(let i=hi;i<SWN;i+=nH){const an=ba+(Math.random()-.5)*.8,v=1300+Math.random()*900;SW.vx[i]=Math.cos(an)*v;SW.vy[i]=Math.sin(an)*v;SW.f[i]=1.1;}tone(300,.5,'sawtooth',.04);}});
+  for(let i=0;i<SWN;i++){const hi=i%nH,q=Q[hi],c=q.c,sz=q.sz,h=q.h,fi=q.o.f||0,Rb=clamp(sz*2.3,70,270);
+    let tx,ty,ta,mode=h.point?3:h.fist?2:h.peace?1:0;
+    if(mode===3){const p=SW.path[h.key||'idle'],idx=Math.floor(i/SWN*Math.min(p.length-1,150)),pi=Math.max(0,p.length-1-idx),pt=p[pi],pn=p[Math.min(p.length-1,pi+3)],tdx=pn.x-pt.x,tdy=pn.y-pt.y,tm=Math.hypot(tdx,tdy);
+      const dx=tm>1?tdx/tm:q.dir.x,dy=tm>1?tdy/tm:q.dir.y,off=Math.sin(SW.sd[i]*40+SW.t*3+idx*.12)*(6+idx*.35)*(SW.sd[i]-.5)*2.4;tx=pt.x-dy*off;ty=pt.y+dx*off;ta=Math.atan2(dy,dx);}
+    else{const R=mode===2?Rb*.36:mode===1?Rb*.85:Rb,w=mode===2?3.4:mode===1?1.6:.55,th=SW.th[i]+SW.t*w*(i%2?1:.8),ph=SW.ph[i],sn=Math.sin(ph),r=R*SW.jr[i]*(1+.05*Math.sin(SW.t*2+i));
+      const cx=sn*Math.cos(th),cz=sn*Math.sin(th);tx=c.x+r*cx;ty=c.y+r*(Math.cos(ph)*.92+cz*.28);const ra=Math.atan2(ty-c.y,tx-c.x);ta=mode===0?ra:ra+1.35+(mode===2?.3:0);}
+    if(SW.f[i]>0){SW.f[i]-=dt;SW.vx[i]*=Math.exp(-1.1*dt);SW.vy[i]*=Math.exp(-1.1*dt);SW.vx[i]+=(tx-SW.x[i])*3.5*dt;SW.vy[i]+=(ty-SW.y[i])*3.5*dt;}
+    else{const kk=mode===3?38:62;SW.vx[i]+=(tx-SW.x[i])*kk*dt;SW.vy[i]+=(ty-SW.y[i])*kk*dt;const dr=Math.exp(-(mode===3?9:11)*dt);SW.vx[i]*=dr;SW.vy[i]*=dr;}
+    SW.x[i]+=SW.vx[i]*dt;SW.y[i]+=SW.vy[i]*dt;
+    const sp=Math.hypot(SW.vx[i],SW.vy[i]);SW.a[i]=sp>260?Math.atan2(SW.vy[i],SW.vx[i]):SW.a[i]+wrapA(ta-SW.a[i])*clamp(dt*10,0,1);}
+}
+function swDraw(pal,sz){
+  const L=clamp(sz*.17,11,26),cols=[rgba(pal[1],.9),rgba(pal[2],.85),rgba(pal[1],.6)];ctx.globalCompositeOperation='lighter';ctx.lineCap='round';
+  for(let b=0;b<3;b++){ctx.strokeStyle=cols[b];ctx.lineWidth=b===1?2.2:1.6;ctx.beginPath();
+    for(let i=b;i<SWN;i+=3){const sp=Math.hypot(SW.vx[i],SW.vy[i]),l=L+Math.min(60,sp*.03),ca=Math.cos(SW.a[i]),sa=Math.sin(SW.a[i]);ctx.moveTo(SW.x[i]-ca*l,SW.y[i]-sa*l);ctx.lineTo(SW.x[i]+ca*l*.35,SW.y[i]+sa*l*.35);}ctx.stroke();}
+  ctx.fillStyle=rgba(pal[2],.9);ctx.beginPath();for(let i=0;i<SWN;i+=5){const ca=Math.cos(SW.a[i]),sa=Math.sin(SW.a[i]);ctx.rect(SW.x[i]+ca*L*.35-1,SW.y[i]+sa*L*.35-1,2,2);}ctx.fill();
+  ctx.globalCompositeOperation='source-over';}
 const blades={
   name:'Flying Swords',acc:'#9fe7ff',
   layout(){bdInit();},
   enter(){bdInit();BD.hv={};$('#palbtn').classList.remove('hide');$('#palbtn').setAttribute('aria-label','Change the sword colour');$('#palname').textContent=BDP[BD.pal][0];
-    legend([['open','palm','Open hand · a storm of swords'],['point','point','Point · they stream out'],['fist','fist','Fist · squeeze, open to burst']],this.acc);
+    legend([['open','palm','Open hand · a firework sphere of swords'],['point','point','Point · they stream out'],['fist','fist','Fist · squeeze, open to burst']],this.acc);
     toast('Raise your hand','Swords circle it. Flick your hand to throw them all. No camera? Hold the mouse (right button = fist).',5200);},
   exit(){$('#palbtn').classList.add('hide');$('#palbtn').setAttribute('aria-label','Change orb colours');},
   update(dt,hands){
@@ -1152,6 +1182,7 @@ const blades={
       s.tr.push({x:s.x,y:s.y});if(s.tr.length>(s.st==='fly'?20:7))s.tr.shift();
     });
     BD.fx.forEach(p=>{if(p.ring){p.r+=dt*900;p.l-=dt*1.8;}else{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.96;p.vy*=.96;p.l-=dt*1.4;}});BD.fx=BD.fx.filter(p=>p.l>0);if(BD.fx.length>400)BD.fx.splice(0,BD.fx.length-400);
+    swUpdate(dt,H0);
     lit({open:hs.some(h=>h.open),point:hs.some(h=>h.point),fist:hs.some(h=>h.fist)});
   },
   draw(hands){
@@ -1168,6 +1199,7 @@ const blades={
     // trails
     ctx.lineCap='round';BD.sw.forEach(s=>{if(s.tr.length>1){const fl=s.st==='fly';for(let i=1;i<s.tr.length;i++){const u=i/s.tr.length;ctx.strokeStyle=rgba(fl?pal[2]:pal[1],u*(fl?.75:.28));ctx.lineWidth=(fl?1+u*9:1+u*3);ctx.beginPath();ctx.moveTo(s.tr[i-1].x,s.tr[i-1].y);ctx.lineTo(s.tr[i].x,s.tr[i].y);ctx.stroke();}}});
     ctx.globalCompositeOperation='source-over';
+    swDraw(pal,anchors[0].sz);
     // swords, farthest first
     const spr=bdSprite(BD.pal),order=BD.sw.slice().sort((a,b)=>a.z-b.z);
     order.forEach(s=>{
