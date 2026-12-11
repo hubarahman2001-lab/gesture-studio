@@ -14,20 +14,20 @@ html,body{margin:0;height:100%;background:#05060c;color:var(--ink);overflow:hidd
 #vid{position:fixed;width:2px;height:2px;opacity:0;pointer-events:none}
 .serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
 /* menu */
-#menu{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,4vh,40px);padding:24px;transition:opacity .5s}
+#menu{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.6vh,18px);padding:max(16px,env(safe-area-inset-top)) 0 max(18px,env(safe-area-inset-bottom));overflow-x:hidden;overflow-y:auto;transition:opacity .5s}#menu>*{flex:none}#menu>.scanbtn{width:min(980px,calc(100% - 32px))}#menu>.foot{margin-inline:16px}
 #menu.off{opacity:0;pointer-events:none}
 .kick{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--dim)}
-h1{margin:6px 0 0;font-size:clamp(46px,9vw,104px);line-height:.92;letter-spacing:-.01em;text-align:center}
+h1{margin:6px 0 0;font-size:clamp(40px,min(9vw,9vh),92px);line-height:.92;letter-spacing:-.01em;text-align:center}
 h1 i{color:#c9b8ff}
 .sub{margin:10px auto 0;max-width:520px;text-align:center;color:var(--dim);font-size:13px;line-height:1.6}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;width:min(980px,100%)}
-.card{position:relative;text-align:left;cursor:pointer;border:1px solid var(--line);border-radius:22px;padding:22px 20px 20px;background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.01));color:var(--ink);font:inherit;overflow:hidden;transition:transform .35s cubic-bezier(.32,.72,0,1),border-color .3s,background .3s}
-.card:before{content:"";position:absolute;inset:-40% -40% auto auto;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 65%);opacity:.35;transition:opacity .4s}.card:focus-visible{transform:translateY(-4px);border-color:var(--acc);outline:none}@media (hover:hover) and (pointer:fine){.card:hover{transform:translateY(-4px);border-color:var(--acc);outline:none}}@media (hover:hover) and (pointer:fine){.card:hover:before{opacity:.75}}
-.card:active{transform:scale(.97)}
-.card svg.ic{width:58px;height:58px;display:block;margin-bottom:18px}
-.card .t{font-size:34px;line-height:1}
-.card .d{margin-top:8px;font-size:12px;line-height:1.6;color:var(--dim)}
-.card .g{margin-top:14px;display:flex;gap:6px;flex-wrap:wrap}
+.cards{--cw:min(340px,76vw);display:flex;gap:16px;width:100%;flex:1 1 auto!important;min-height:330px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:10px 0;align-items:stretch;overscroll-behavior-x:contain}.cards:before,.cards:after{content:"";flex:0 0 calc(50% - var(--cw)/2 - 16px)}.nav{display:flex;align-items:center;justify-content:center;gap:6px;max-width:100%}.arr{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--glass);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;transition:transform .2s cubic-bezier(.32,.72,0,1),border-color .2s}.arr:active{transform:scale(.92)}.arr svg{width:18px;height:18px}@media (hover:hover) and (pointer:fine){.arr:hover{border-color:rgba(220,226,255,.45)}}.dots{display:flex;align-items:center;max-width:calc(100vw - 120px)}.dots button{width:18px;height:44px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}.dots button:after{content:"";width:6px;height:6px;border-radius:50%;background:rgba(220,226,255,.28);transition:width .3s cubic-bezier(.32,.72,0,1),background .3s}.dots button.on:after{width:18px;border-radius:4px;background:var(--dc,#c9b8ff)}
+.card{flex:0 0 var(--cw);scroll-snap-align:center;scroll-snap-stop:always;display:flex;flex-direction:column;overflow-y:auto;transform:scale(var(--s,1));opacity:var(--o,1);position:relative;text-align:left;cursor:pointer;border:1px solid var(--line);border-radius:26px;padding:24px 22px 22px;background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.01));color:var(--ink);font:inherit;transition:transform .25s cubic-bezier(.32,.72,0,1),border-color .3s,background .3s}
+.card:before{content:"";position:absolute;inset:-40% -40% auto auto;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 65%);opacity:.35;transition:opacity .4s}.card:focus-visible{transform:scale(var(--s,1)) translateY(-4px);border-color:var(--acc);outline:none}@media (hover:hover) and (pointer:fine){.card:hover{transform:scale(var(--s,1)) translateY(-4px);border-color:var(--acc);outline:none}}@media (hover:hover) and (pointer:fine){.card:hover:before{opacity:.75}}
+.card:active{transform:scale(calc(var(--s,1)*.97))}.card.on{border-color:var(--acc)}
+.card svg.ic{width:76px;height:76px;display:block;margin-bottom:20px;flex:none}
+.card .t{font-size:42px;line-height:1}
+.card .d{margin-top:10px;font-size:13px;line-height:1.65;color:var(--dim)}
+.card .g{margin-top:auto;padding-top:16px;display:flex;gap:6px;flex-wrap:wrap}
 .card .g span{font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:99px;border:1px solid var(--line);color:#c8cce0}
 .c-tree{--acc:#5dffa0;--glow:#22c46a}.c-fog{--acc:#bfe3ff;--glow:#7fb6e8}.c-orb{--acc:#b69bff;--glow:#7b5cff}.c-frame{--acc:#ff8fb1;--glow:#e6457a}.c-piano{--acc:#ffc857;--glow:#e69a00}.c-garden{--acc:#ff9a7a;--glow:#e5532b}.c-wall{--acc:#a78bff;--glow:#6c4bff}.c-mood{--acc:#ffc94a;--glow:#ff8a3d}.c-liquid{--acc:#5ef0e0;--glow:#1fb8c9}.c-blades{--acc:#9fe7ff;--glow:#4aa8ff}.c-holo{--acc:#38f2ff;--glow:#0aa6c9}.c-ink{--acc:#ff6a5c;--glow:#d63a2e}.c-pond{--acc:#ffb36b;--glow:#e8742a}
 .foot{font-size:11px;color:#5d6280;text-align:center;line-height:1.7}
@@ -69,14 +69,16 @@ body.m-piano #legend{bottom:auto;top:64px}
 body.m-tree #toast{top:auto;bottom:84px;transform:translateX(-50%);font-size:clamp(20px,2.6vw,30px)}
 .rs{display:none}body.m-tree .rs{display:inline}body.m-tree #reset{width:auto;padding:0 14px}
 #toast small{display:block;margin-top:10px;font:12px/1.6 "JetBrains Mono",monospace;color:#c8cce0;letter-spacing:.04em}
-@media (max-width:760px){#title{display:none}#legend{gap:6px}#legend .chip{font-size:0;gap:0;padding:8px}#stxt{display:none}#status{width:38px;padding:0;justify-content:center}#breathe{font-size:0;gap:0;width:38px;padding:0;justify-content:center}#palbtn b{display:none}#palbtn{width:38px;padding:0;justify-content:center}.cards{grid-template-columns:1fr;gap:10px}.card{padding:16px 16px 14px;display:grid;grid-template-columns:52px 1fr;column-gap:14px;align-items:start}.card svg.ic{width:48px;height:48px;margin:0;grid-row:span 3}.card .t{font-size:28px}.card .g{display:none}#title{font-size:18px}}
-@media (prefers-reduced-motion:reduce){.card,.pill{transition:none}}
+@media (max-width:760px){#title{display:none}#legend{gap:6px}#legend .chip{font-size:0;gap:0;padding:8px}#stxt{display:none}#status{width:38px;padding:0;justify-content:center}#breathe{font-size:0;gap:0;width:38px;padding:0;justify-content:center}#palbtn b{display:none}#palbtn{width:38px;padding:0;justify-content:center}#title{font-size:18px}}
+@media (prefers-reduced-motion:reduce){.card,.pill,.arr,.dots button:after{transition:none}}
 footer a,.foot a{display:inline-block;padding:14px 6px;margin:-14px -6px}/* tool-book floors (Charles design principles): 44px touch targets, 12px text, 16px inputs */
 #back{min-height:44px;}
 #reset{min-height:44px;min-width:44px;}
 #snd{min-height:44px;min-width:44px;}
 #back{font-size:12px}
 
+/* menu carousel: small screens */
+@media (max-height:700px){.sub{display:none}.cards{min-height:300px}}@media (max-width:760px){.card{padding:18px 18px 16px}.card svg.ic{width:56px;height:56px;margin-bottom:12px}.card .t{font-size:36px}.card .d{font-size:12.5px;line-height:1.55}.card .g{padding-top:12px}.sub{display:none}.scanbtn{padding:10px 14px}}@media (max-height:760px) and (max-width:760px){.kick,.scanbtn small{display:none}.card .d{font-size:12px}.card{display:grid;grid-template-columns:48px 1fr;column-gap:12px;align-content:start}.card svg.ic{width:48px;height:48px;margin:0}.card .t{font-size:32px;align-self:center}.card .d,.card .g{grid-column:1/-1}.card .d{margin-top:12px}}
 /* no visible scroll bars (scrolling still works) */
 *{scrollbar-width:none}*::-webkit-scrollbar{display:none}
 </style>
@@ -89,7 +91,7 @@ footer a,.foot a{display:inline-block;padding:14px 6px;margin:-14px -6px}/* tool
   <div>
     <div class="kick" style="text-align:center">Webcam · hands · a little magic</div>
     <h1 class="serif">Gesture <i>Studio</i></h1>
-    <p class="sub">Twelve small spells you cast with your hands. Pick one, allow the camera, and hold your hand up so it can see you.</p>
+    <p class="sub">Thirteen small spells you cast with your hands. Pick one, allow the camera, and hold your hand up so it can see you.</p>
   </div>
   <div class="cards">
     <button class="card c-tree" data-mode="tree" aria-label="Open the Christmas tree">
@@ -171,6 +173,7 @@ footer a,.foot a{display:inline-block;padding:14px 6px;margin:-14px -6px}/* tool
       <div class="g"><span>Point · draw</span><span>Palm · stir</span><span>Fist · splash</span><span>Pinch · change ink</span></div>
     </button>
   </div>
+  <div class="nav"><button class="arr" id="cprev" aria-label="Previous spell"><svg viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="dots" id="dots"></div><button class="arr" id="cnext" aria-label="Next spell"><svg viewBox="0 0 16 16" fill="none"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
   <button class="scanbtn" id="scanbtn" aria-label="Scan my hands">
     <svg viewBox="0 0 40 40" fill="none"><path d="M6 13V8a2 2 0 0 1 2-2h5M27 6h5a2 2 0 0 1 2 2v5M34 27v5a2 2 0 0 1-2 2h-5M13 34H8a2 2 0 0 1-2-2v-5" stroke="#ffcf5a" stroke-width="2" stroke-linecap="round"/><path d="M15 22v-8a1.6 1.6 0 0 1 3.2 0v6M18.2 20v-9a1.6 1.6 0 0 1 3.2 0v9M21.4 20v-7a1.6 1.6 0 0 1 3.2 0v8M24.6 21v-3a1.6 1.6 0 0 1 3.2 0v5c0 4-2.7 7-6.4 7s-5.2-2.2-6.3-4.2l-1.8-3.3a1.4 1.4 0 0 1 2.4-1.4L15 23" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 20h24" stroke="#ffcf5a" stroke-width="1.4" stroke-dasharray="2 3" opacity=".8"/></svg>
     <span><b class="serif">Scan my hands</b><small>Teach it your gestures once, for better tracking in every game</small></span>
@@ -1547,7 +1550,19 @@ function drawMenu(t){
 let mode=null;const MODES={tree,fog,orb,scan,frame:fwin,piano,garden,wall,mood,liquid,blades,holo,pond,ink};
 function go(name){audio();mode=MODES[name];document.body.className='m-'+name;$('#menu').classList.add('off');$('#hud').classList.add('on');$('#legend').classList.add('on');$('#title').textContent=mode.name;mode.layout();mode.enter();startCamera();}
 function goMenu(){if(!mode)return;mode.exit&&mode.exit();mode=null;document.body.className='';$('#seeing').style.display='none';$('#menu').classList.remove('off');$('#hud').classList.remove('on');$('#legend').classList.remove('on');}
-document.querySelectorAll('.card').forEach(b=>b.onclick=()=>go(b.dataset.mode));
+// ---- spell carousel: swipe, arrows, dots, keys ----
+const track=document.querySelector('.cards'),cardEls=[...track.querySelectorAll('.card')],dotsEl=$('#dots');let act=0;
+const scrollBeh=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
+const step=()=>cardEls[0].offsetWidth+16;
+function toCard(i){i=Math.max(0,Math.min(cardEls.length-1,i));track.scrollTo({left:i*step(),behavior:scrollBeh()});}
+cardEls.forEach((c,i)=>{const d=document.createElement('button');d.setAttribute('aria-label','Spell '+(i+1));d.onclick=()=>toCard(i);dotsEl.appendChild(d);c.onclick=()=>{i===act?go(c.dataset.mode):toCard(i)};});
+let raf=0;function paint(){raf=0;const f=track.scrollLeft/step();let best=0;cardEls.forEach((c,i)=>{const d=Math.min(1,Math.abs(i-f));c.style.setProperty('--s',(1-.1*d).toFixed(3));c.style.setProperty('--o',(1-.5*d).toFixed(3));if(Math.abs(i-f)<Math.abs(best-f))best=i;});
+  if(best!==act||!dotsEl.querySelector('.on')){act=best;cardEls.forEach((c,i)=>c.classList.toggle('on',i===act));[...dotsEl.children].forEach((d,i)=>d.classList.toggle('on',i===act));dotsEl.style.setProperty('--dc',getComputedStyle(cardEls[act]).getPropertyValue('--acc'));}}
+track.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(paint)},{passive:true});addEventListener('resize',paint);
+$('#cprev').onclick=()=>toCard(act-1);$('#cnext').onclick=()=>toCard(act+1);
+track.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();track.scrollLeft+=e.deltaY;}},{passive:false});
+addEventListener('keydown',e=>{if(mode)return;if(e.key==='ArrowRight')toCard(act+1);else if(e.key==='ArrowLeft')toCard(act-1);});
+paint();
 $('#scanbtn').onclick=()=>go('scan');$('#scanagain').onclick=()=>scan.enter();$('#scandone').onclick=goMenu;
 const scanState=()=>{const e=$('#scanstate');e.textContent=CAL?'Scanned':'Not scanned';e.className=CAL?'ok':'';};scanState();
 $('#back').onclick=goMenu;$('#reset').onclick=()=>{if(mode){mode.enter();tone(440,.2,'triangle',.05);}};
