@@ -1,0 +1,1 @@
+- 11 Dec: Finger Garden: flowers drop only when you bend that finger (each finger has its own straight/bent check with a gap, so jitter no longer drops them); fingertip flowers smaller; sounds are soft bell notes from one scale.
