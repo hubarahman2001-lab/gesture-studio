@@ -29,7 +29,7 @@ h1 i{color:#c9b8ff}
 .card .d{margin-top:10px;font-size:13px;line-height:1.65;color:var(--dim)}
 .card .g{margin-top:auto;padding-top:16px;display:flex;gap:6px;flex-wrap:wrap}
 .card .g span{font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:99px;border:1px solid var(--line);color:#c8cce0}
-.c-shadow{--acc:#ffb35c;--glow:#e0782a}.c-tree{--acc:#5dffa0;--glow:#22c46a}.c-fog{--acc:#bfe3ff;--glow:#7fb6e8}.c-orb{--acc:#b69bff;--glow:#7b5cff}.c-piano{--acc:#ffc857;--glow:#e69a00}.c-garden{--acc:#ff9a7a;--glow:#e5532b}.c-wall{--acc:#a78bff;--glow:#6c4bff}.c-mood{--acc:#ffc94a;--glow:#ff8a3d}.c-liquid{--acc:#5ef0e0;--glow:#1fb8c9}.c-blades{--acc:#9fe7ff;--glow:#4aa8ff}.c-holo{--acc:#38f2ff;--glow:#0aa6c9}.c-ink{--acc:#ff6a5c;--glow:#d63a2e}.c-pond{--acc:#ffb36b;--glow:#e8742a}
+.c-light{--acc:#7fe8ff;--glow:#2aa6d6}.c-shadow{--acc:#ffb35c;--glow:#e0782a}.c-tree{--acc:#5dffa0;--glow:#22c46a}.c-fog{--acc:#bfe3ff;--glow:#7fb6e8}.c-orb{--acc:#b69bff;--glow:#7b5cff}.c-piano{--acc:#ffc857;--glow:#e69a00}.c-garden{--acc:#ff9a7a;--glow:#e5532b}.c-wall{--acc:#a78bff;--glow:#6c4bff}.c-mood{--acc:#ffc94a;--glow:#ff8a3d}.c-liquid{--acc:#5ef0e0;--glow:#1fb8c9}.c-blades{--acc:#9fe7ff;--glow:#4aa8ff}.c-holo{--acc:#38f2ff;--glow:#0aa6c9}.c-ink{--acc:#ff6a5c;--glow:#d63a2e}.c-pond{--acc:#ffb36b;--glow:#e8742a}
 .foot{font-size:11px;color:#5d6280;text-align:center;line-height:1.7}
 /* hud */
 #hud{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;gap:10px;padding:max(14px,env(safe-area-inset-top)) 16px 0;pointer-events:none;opacity:0;transition:opacity .4s}
@@ -90,7 +90,7 @@ footer a,.foot a{display:inline-block;padding:14px 6px;margin:-14px -6px}/* tool
   <div>
     <div class="kick" style="text-align:center">Webcam · hands · a little magic</div>
     <h1 class="serif">Gesture <i>Studio</i></h1>
-    <p class="sub">Eleven small spells you cast with your hands. Pick one, allow the camera, and hold your hand up so it can see you.</p>
+    <p class="sub">Fourteen small spells you cast with your hands. Pick one, allow the camera, and hold your hand up so it can see you.</p>
   </div>
   <div class="cards">
     <button class="card c-tree" data-mode="tree" aria-label="Open the Christmas tree">
@@ -158,6 +158,12 @@ footer a,.foot a{display:inline-block;padding:14px 6px;margin:-14px -6px}/* tool
       <div class="t serif">Ink Water</div>
       <div class="d">Black, indigo and red ink float and melt together on wet paper. Point to draw, wave a palm to stir the water, make a fist to splash a drop, show a peace sign to change ink.</div>
       <div class="g"><span>Point · draw</span><span>Palm · stir</span><span>Fist · splash</span><span>Pinch · change ink</span></div>
+    </button>
+    <button class="card c-light" data-mode="light" aria-label="Open light painting">
+      <svg class="ic" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="lpg" x1="0" x2="1"><stop offset="0" stop-color="#ff5ad1"/><stop offset=".5" stop-color="#7fe8ff"/><stop offset="1" stop-color="#ffe45a"/></linearGradient></defs><path d="M8 44c10-26 18 10 26-10s14-14 22-14" stroke="url(#lpg)" stroke-width="7" opacity=".35"/><path d="M8 44c10-26 18 10 26-10s14-14 22-14" stroke="url(#lpg)" stroke-width="3.4"/><circle cx="56" cy="20" r="3.2" fill="#fff"/></svg>
+      <div class="t serif">Light Painting</div>
+      <div class="d">Draw glowing light in the air, like a long-exposure photo. The trails shimmer, change colour as you move and slowly fade. Open your palm for sparks, make a fist to flash and clear.</div>
+      <div class="g"><span>Point · paint</span><span>Palm · sparks</span><span>Fist · clear</span><span>Peace · change light</span></div>
     </button>
     <button class="card c-shadow" data-mode="shadow" aria-label="Open shadow play">
       <svg class="ic" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="26" fill="#ffb35c" opacity=".9"/><path d="M24 54c0-8 2-12 8-12s8 4 8 12zM32 40a6 6 0 1 0 0-12 6 6 0 0 0 0 12z" fill="#1b1209"/><circle cx="46" cy="16" r="3" fill="#fff6c8"/><circle cx="16" cy="22" r="2.2" fill="#fff6c8"/><circle cx="50" cy="34" r="2" fill="#fff6c8"/></svg>
@@ -1726,7 +1732,64 @@ function drawMenu(t){
 }
 
 // ================= flow =================
-let mode=null;const MODES={tree,fog,orb,scan,garden,wall,mood,liquid,blades,holo,pond,ink,shadow};
+
+// ================= light painting =================
+// a long-exposure photo made in the air: your fingertip leaves glowing light that slowly fades
+const LPB=[['Rainbow',null],['Aurora',[150,200]],['Gold',[38,52]],['Ice',[190,225]],['Rose',[320,350]]],LIFE=5;
+const LP={c:document.createElement('canvas'),x:null,pv:{},b:0,hue:0,sp:[],flash:0,tr:[],t:0};
+function lpSize(){LP.c.width=Math.round(W);LP.c.height=Math.round(H);LP.x=LP.c.getContext('2d');}
+function lpCol(a){const B=LPB[LP.b][1];if(!B)return LP.hue%360;return B[0]+(B[1]-B[0])*(.5+.5*Math.sin(LP.hue*.02+a));}
+const light={
+  name:'Light Painting',acc:'#7fe8ff',
+  layout(){lpSize();},
+  enter(){lpSize();LP.pv={};LP.sp=[];LP.tr=[];LP.b=0;LP.flash=0;LP.t=0;
+    legend([['point','point','Point · paint with light'],['open','palm','Open palm · shower of sparks'],['fist','fist','Fist · flash and clear'],['pinch','peace','Peace sign · change the light']],this.acc);
+    toast('Paint with light','Point a finger and draw in the air. The light glows and slowly fades like a long-exposure photo. Peace sign changes the colours, a fist clears it. Mouse: hold the button and move, right button clears.',4200);},
+  exit(){},
+  update(dt,hands){
+    LP.t+=dt;LP.hue+=dt*60;LP.flash=Math.max(0,LP.flash-dt*2.2);
+    const seen={};let paint=false,spark=false,fist=false,chg=false;
+    hands.forEach(h=>{
+      seen[h.key]=1;const tp=h.key==='mouse'?h.center:h.tip,c=h.center,P=LP.pv[h.key]||(LP.pv[h.key]={x:tp.x,y:tp.y,w:6,on:false});
+      if(h.peaceEdge||(h.key==='mouse'&&h.pinchEdge)){LP.b=(LP.b+1)%LPB.length;chg=true;toast(LPB[LP.b][0],'',1000);tone(380+LP.b*90,.25,'sine',.05);}
+      if(h.fistEdge){fist=true;LP.flash=1;LP.tr=[];for(let i=0;i<46;i++){const a=Math.random()*6.283,v=120+Math.random()*440;LP.sp.push({x:c.x,y:c.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,h:lpCol(i)});}tone(200,.4,'sine',.07);tone(800,.3,'triangle',.04,.05);}
+      if(h.point){
+        paint=true;const sx=P.on?P.x+(tp.x-P.x)*.55:tp.x,sy=P.on?P.y+(tp.y-P.y)*.55:tp.y,d=Math.hypot(sx-P.x,sy-P.y),sp=d/Math.max(dt,.001);
+        P.w+=(Math.max(3,Math.min(13,13-sp*.006))-P.w)*.12;
+        if(!P.on||d>2.5){LP.tr.push({k:h.key,x:sx,y:sy,t:LP.t,w:P.w,h:lpCol(0),s:!P.on});
+          if(P.on&&Math.random()<dt*35)LP.sp.push({x:sx,y:sy,vx:(Math.random()-.5)*80,vy:(Math.random()-.5)*80-20,l:.8,h:lpCol(0)});
+          if(Math.random()<dt*4)tone(300+Math.min(700,sp*.5),.08,'sine',.01);P.x=sx;P.y=sy;}
+        P.on=true;
+      }else{P.on=false;P.x=tp.x;P.y=tp.y;
+        if(h.open){spark=true;for(let i=0;i<3;i++)LP.sp.push({x:c.x+(Math.random()-.5)*h.size,y:c.y+(Math.random()-.5)*h.size*.6,vx:(Math.random()-.5)*160,vy:-60-Math.random()*160,l:1,h:lpCol(i)});}}
+    });
+    Object.keys(LP.pv).forEach(k=>{if(!seen[k])delete LP.pv[k];});
+    while(LP.tr.length&&LP.t-LP.tr[0].t>LIFE)LP.tr.shift();
+    for(let i=LP.sp.length-1;i>=0;i--){const p=LP.sp[i];p.l-=dt*.9;if(p.l<=0){LP.sp.splice(i,1);continue;}p.vy+=120*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;}
+    if(LP.sp.length>400)LP.sp.splice(0,LP.sp.length-400);
+    // redraw all light from scratch every frame, so fading is smooth and leaves no ghosts
+    const x=LP.x,T=LP.tr;x.clearRect(0,0,LP.c.width,LP.c.height);x.globalCompositeOperation='lighter';x.lineJoin='round';
+    for(let i=1;i<T.length;i++){const a=T[i-1],b=T[i];if(b.s||a.k!==b.k)continue;
+      const age=Math.min(1,(LP.t-b.t)/LIFE),f=Math.pow(1-age,1.4),w=b.w*(.35+.65*f);
+      x.lineCap='butt';x.strokeStyle='hsla('+b.h+',100%,55%,'+.2*f+')';x.lineWidth=w*3.6;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();
+      x.strokeStyle='hsla('+b.h+',100%,62%,'+.55*f+')';x.lineWidth=w*1.7;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();
+      x.lineCap='round';x.strokeStyle='hsla('+b.h+',85%,93%,'+Math.min(1,f*1.3)+')';x.lineWidth=Math.max(1.2,w*.5);x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();}
+    LP.sp.forEach(p=>{x.fillStyle='hsla('+p.h+',100%,75%,'+Math.min(1,p.l)*.85+')';x.beginPath();x.arc(p.x,p.y,1.4+p.l*2.2,0,7);x.fill();});
+    x.globalCompositeOperation='source-over';
+    lit({point:paint,open:spark,fist:fist,pinch:chg});
+  },
+  draw(hands){
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    const g=ctx.createRadialGradient(W/2,H*.55,0,W/2,H*.55,Math.max(W,H)*.8);g.addColorStop(0,'#101a36');g.addColorStop(1,'#03050d');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    ctx.globalCompositeOperation='lighter';if('filter' in ctx){ctx.filter='blur(8px)';ctx.drawImage(LP.c,0,0,W,H);ctx.filter='none';}ctx.drawImage(LP.c,0,0,W,H);ctx.globalCompositeOperation='source-over';
+    if(LP.flash>0){ctx.fillStyle='rgba(255,255,255,'+LP.flash*.55+')';ctx.fillRect(0,0,W,H);}
+    drawSkeleton(hands,'#9fdcff',.18);
+    hands.forEach(h=>{const tp=h.key==='mouse'?h.center:h.tip;if(h.point){const r=11+3*Math.sin(performance.now()/160);ctx.strokeStyle='hsla('+lpCol(0)+',100%,80%,.85)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(tp.x,tp.y,r,0,7);ctx.stroke();}});
+    const y=Math.max(88,H*.09);LPB.forEach((b,i)=>{const px=W/2+(i-2)*34;ctx.fillStyle='hsl('+(b[1]?b[1][0]:LP.hue%360)+',100%,62%)';ctx.beginPath();ctx.arc(px,y,i===LP.b?10:6,0,7);ctx.fill();if(i===LP.b){ctx.strokeStyle='rgba(255,255,255,.6)';ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(px,y,16,0,7);ctx.stroke();}});
+  }
+};
+
+let mode=null;const MODES={light,tree,fog,orb,scan,garden,wall,mood,liquid,blades,holo,pond,ink,shadow};
 function go(name){audio();mode=MODES[name];document.body.className='m-'+name;$('#menu').classList.add('off');$('#hud').classList.add('on');$('#legend').classList.add('on');$('#title').textContent=mode.name;mode.layout();mode.enter();startCamera();}
 function goMenu(){if(!mode)return;mode.exit&&mode.exit();mode=null;document.body.className='';$('#seeing').style.display='none';$('#menu').classList.remove('off');$('#hud').classList.remove('on');$('#legend').classList.remove('on');}
 // ---- spell carousel: swipe, arrows, dots, keys ----
