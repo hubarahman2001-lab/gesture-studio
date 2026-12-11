@@ -770,8 +770,8 @@ const garden={
   name:'Finger Garden',acc:'#ff9a7a',
   layout(){},
   enter(){GD.tips={};GD.pl=[];GD.cd={};GD.dropT=0;GD.parts=[];GD.bf=Array.from({length:6},(_,i)=>({x:Math.random()*W,y:H*.3+Math.random()*H*.3,tx:0,ty:0,k:i,ph:Math.random()*7,c:GD.pals[i%GD.pals.length][0],tgt:-1}));
-    legend([['grow','point','Fingers up · flowers bloom'],['drop','palm','Flower to palm · it drops and grows'],['fist','fist','Fist · clear the garden']],this.acc);
-    toast('Hold your fingers up','a flower blooms on every fingertip. Bring one to your open palm and it drops there and grows. No camera? Hold the mouse, double-click to drop one.',5200);},
+    legend([['grow','point','Fingers up · flowers bloom'],['drop','point','Move a finger down · the flower falls and grows'],['fist','fist','Fist · clear the garden']],this.acc);
+    toast('Hold your fingers up','a flower blooms on every fingertip. Swipe that finger down and the flower falls to the ground, then grows a stem and leaves. No camera? Hold the mouse and drag down.',5600);},
   exit(){},
   update(dt,hands){
     const seen={},gy=H*.93;let growing=false;
@@ -779,32 +779,25 @@ const garden={
       if(h.key==='mouse'){if(MS.down){seen.m={x:MS.x,y:MS.y,r:30,pal:GD.pals[1]};}}
       else[4,8,12,16,20].forEach((ti,j)=>{if(j&&!h.exts[j-1])return;seen[h.key+ti]={x:h.pts[ti].x,y:h.pts[ti].y,r:clamp(h.size*.3,34,66),pal:GD.pals[j%GD.pals.length]};});
       const pt=h.key==='mouse'?{x:MS.x,y:MS.y}:{x:(h.pts[4].x+h.pts[8].x)/2,y:(h.pts[4].y+h.pts[8].y)/2};
-      if(h.key==='mouse'&&h.pinchEdge&&GD.pl.length<45){GD.pl.push({hk:null,x:pt.x,y:pt.y,fx:pt.x,fy:pt.y,fl:1,g:0,b:.3,ox:0,oy:0,pal:GD.pals[Math.floor(Math.random()*GD.pals.length)],id:Math.random()*99,r:44,rot:Math.random()*6,lost:0});gNote(pt.x);}
       if(h.fistEdge&&GD.pl.length){GD.pl.forEach(f=>gBurst(f.x,f.y,f.pal,8));GD.pl=[];tone(200,.4,'triangle',.08);}
     });
-    Object.keys(seen).forEach(id=>{const s=seen[id],o=GD.tips[id]||(GD.tips[id]={x:s.x,y:s.y,b:0,id:Object.keys(GD.tips).length*1.7});o.x=lerp(o.x,s.x,clamp(dt*20,.3,1));o.y=lerp(o.y,s.y,clamp(dt*20,.3,1));o.r=s.r;o.pal=s.pal;o.live=true;const nb=Math.min(1,o.b+dt*1.1);if(o.b<.55&&nb>=.55)tone(880+Math.random()*500,.4,'sine',.04);o.b=nb;growing=true;});
+    Object.keys(seen).forEach(id=>{if(GD.cd[id])return;const s=seen[id],o=GD.tips[id]||(GD.tips[id]={x:s.x,y:s.y,b:0,id:Math.random()*50,py:s.y,px:s.x,vy:0,vx:0});o.vy=lerp(o.vy,(s.y-o.py)/Math.max(dt,.001),.4);o.vx=lerp(o.vx,(s.x-o.px)/Math.max(dt,.001),.4);o.py=s.y;o.px=s.x;o.x=lerp(o.x,s.x,clamp(dt*20,.3,1));o.y=lerp(o.y,s.y,clamp(dt*20,.3,1));o.r=s.r;o.pal=s.pal;o.live=true;const nb=Math.min(1,o.b+dt*1.1);if(o.b<.55&&nb>=.55)tone(880+Math.random()*500,.4,'sine',.04);o.b=nb;growing=true;});
     Object.keys(GD.tips).forEach(id=>{const o=GD.tips[id];if(!seen[id]){o.b-=dt*1.6;if(o.b<=0){gBurst(o.x,o.y,o.pal,10);delete GD.tips[id];}}});
-    // a bloomed fingertip flower brought to an open palm drops there and grows
+    // swipe a bloomed fingertip flower downwards: it lets go, falls to the ground and grows a stem
     GD.dropT=Math.max(0,GD.dropT-dt);Object.keys(GD.cd).forEach(k=>{GD.cd[k]-=dt;if(GD.cd[k]<=0)delete GD.cd[k];});
-    const palms=hands.filter(h=>h.key!=='mouse'&&h.ext>=3);
     Object.keys(GD.tips).forEach(id=>{const o=GD.tips[id];if(o.b<.8||GD.cd[id])return;
-      for(const h of palms){if(Math.hypot(o.x-h.center.x,o.y-h.center.y)>h.size*.62)continue;
-        const mine=GD.pl.filter(f=>f.hk===h.key);if(mine.length>=8)continue;
-        const k=mine.length,a=k*2.4,rd=.1+.11*Math.sqrt(k);
-        GD.pl.push({hk:h.key,ox:Math.cos(a)*rd,oy:Math.sin(a)*rd,fx:o.x,fy:o.y,fl:0,g:0,b:.3,pal:o.pal,id:o.id,r:h.size*.24,rot:o.id,lost:0,x:o.x,y:o.y});
-        GD.cd[id]=1.6;delete GD.tips[id];GD.dropT=.6;break;}});
-    const hm={};hands.forEach(h=>{if(h.key!=='mouse')hm[h.key]=h;});
+      if(o.vy>H*.9&&o.vy>Math.abs(o.vx)*1.2){
+        if(GD.pl.length>=40){const old=GD.pl.shift();gBurst(old.x,old.y,old.pal,6);}
+        GD.pl.push({x:o.x,y:o.y,vx:o.vx*.15,vy:o.vy*.5,spin:(Math.random()-.5)*5,rot:o.id,pal:o.pal,id:o.id,r:o.r,ph:0,g:0,sh:H*(.14+Math.random()*.2),lean:(Math.random()-.5)*H*.05});
+        GD.cd[id]=.8;delete GD.tips[id];GD.dropT=.6;tone(520,.25,'sine',.05);}});
     GD.pl.forEach(f=>{
-      if(f.hk){const h=hm[f.hk];if(h){f.lost=0;const tx=h.center.x+f.ox*h.size,ty=h.center.y+f.oy*h.size;f.r=lerp(f.r,h.size*.24,clamp(dt*6,0,1));
-          if(f.fl<1){const was=f.fl;f.fl=Math.min(1,f.fl+dt*3);const e=1-Math.pow(1-f.fl,3);f.x=lerp(f.fx,tx,e);f.y=lerp(f.fy,ty,e)-Math.sin(f.fl*Math.PI)*h.size*.35;if(was<1&&f.fl>=1)gNote(tx);}
-          else{f.x=tx;f.y=ty;}}
-        else f.lost+=dt;}
-      if(f.fl>=1)f.g=Math.min(1,f.g+dt*.8);f.b=f.fl>=1?.3+.7*(1-Math.pow(1-f.g,2)):.3;});
-    GD.pl=GD.pl.filter(f=>{if(f.lost>.5){gBurst(f.x,f.y,f.pal,8);return false;}return true;});
-    if(Math.random()<dt*10)Object.values(GD.tips).concat(GD.pl.map(f=>({x:f.x,y:f.y,b:f.b,r:f.r}))).forEach(o=>{if(o.b>.7&&Math.random()<.18)GD.parts.push({x:o.x+(Math.random()-.5)*o.r,y:o.y,vx:(Math.random()-.5)*20,vy:-20-Math.random()*40,r:1.5+Math.random()*2,life:1,c:'#fff6c0'});});
+      if(f.ph===0){f.vy+=H*2.6*dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.rot+=f.spin*dt;
+        if(f.y>=gy){f.y=gy;f.ph=1;gNote(f.x);for(let i=0;i<10;i++)GD.parts.push({x:f.x,y:gy,vx:(Math.random()-.5)*140,vy:-30-Math.random()*90,r:1.5+Math.random()*2.5,life:1,c:'#7a5a3a'});gBurst(f.x,gy-6,f.pal,5);}}
+      else f.g=Math.min(1,f.g+dt*.45);});
+    if(Math.random()<dt*10)Object.values(GD.tips).concat(GD.pl.filter(f=>f.ph&&f.g>.8).map(f=>({x:f.x+f.lean,y:f.y-f.sh,b:1,r:f.r}))).forEach(o=>{if(o.b>.7&&Math.random()<.18)GD.parts.push({x:o.x+(Math.random()-.5)*o.r,y:o.y,vx:(Math.random()-.5)*20,vy:-20-Math.random()*40,r:1.5+Math.random()*2,life:1,c:'#fff6c0'});});
     GD.parts.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.pet){p.vy+=260*dt;p.vx*=1-dt*.8;p.a+=dt*4;}p.life-=dt*(p.pet?.5:.9);});GD.parts=GD.parts.filter(p=>p.life>0&&p.y<H+20);
     // butterflies drift to blooms
-    const bl=Object.values(GD.tips).filter(o=>o.b>.8).map(o=>({x:o.x,y:o.y})).concat(GD.pl.filter(f=>f.b>.8).map(f=>({x:f.x,y:f.y})));
+    const bl=Object.values(GD.tips).filter(o=>o.b>.8).map(o=>({x:o.x,y:o.y})).concat(GD.pl.filter(f=>f.ph&&f.g>.8).map(f=>({x:f.x+f.lean,y:f.y-f.sh})));
     GD.bf.forEach(b=>{b.ph+=dt;if(bl.length){const q=bl[(b.k)%bl.length];b.tx=q.x+Math.cos(b.ph*1.7+b.k)*70;b.ty=q.y-30+Math.sin(b.ph*2.1+b.k)*45;}else{b.tx=W*(.15+.7*((b.k*.37)%1))+Math.cos(b.ph*.6+b.k)*120;b.ty=H*.35+Math.sin(b.ph*.8+b.k)*H*.18;}
       b.x=lerp(b.x,b.tx,clamp(dt*1.2,0,1));b.y=lerp(b.y,b.ty,clamp(dt*1.2,0,1));});
     lit({grow:growing,drop:GD.dropT>0,fist:hands.some(h=>h.fist)});
@@ -818,7 +811,10 @@ const garden={
     ctx.fillStyle='#17301f';ctx.fillRect(0,gy,W,H-gy);
     for(let i=0;i<Math.ceil(W/9);i++){const x=i*9+gHash(i)*5,h=H*(.025+Math.abs(gHash(i+9))*.04),sw=Math.sin(t*1.5+i*.4)*5;ctx.fillStyle=i%3?'#2d6a40':'#3b8650';ctx.beginPath();ctx.moveTo(x-4,gy+4);ctx.quadraticCurveTo(x+sw*.4,gy-h*.5,x+sw,gy-h);ctx.quadraticCurveTo(x+sw*.4+3,gy-h*.4,x+4,gy+4);ctx.fill();}
     // planted flowers, then finger flowers
-    GD.pl.forEach(f=>gFlower(f.x,f.y,f.r,f.b,f.pal,t,f.rot));
+    GD.pl.forEach(f=>{if(f.ph===1){const e=1-Math.pow(1-f.g,3);gStem({x:f.x,y:gy+3},{x:f.x+f.lean,y:gy-f.sh},t,f.id,e);}});
+    GD.pl.forEach(f=>{if(f.ph===0){gFlower(f.x,f.y,f.r,1,f.pal,t,f.rot);return;}
+      const e=1-Math.pow(1-f.g,3),hx=lerp(f.x,f.x+f.lean,e),hy=lerp(gy+3,gy-f.sh,e);
+      if(f.g>.04)gFlower(hx+Math.sin(t*1.4+f.id)*7*e*.5,hy,f.r*(.55+.45*e),clamp((f.g-.05)/.5,0,1),f.pal,t,f.rot);});
     Object.values(GD.tips).forEach(o=>{gFlower(o.x,o.y,o.r,Math.max(0,(o.b-.25)/.75),o.pal,t,o.id);});
     // pollen and petals
     GD.parts.forEach(p=>{ctx.globalAlpha=Math.max(0,p.life);ctx.fillStyle=p.c;if(p.pet){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.beginPath();ctx.ellipse(0,0,p.r*1.6,p.r*.8,0,0,7);ctx.fill();ctx.restore();}else{ctx.globalCompositeOperation='lighter';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill();ctx.globalCompositeOperation='source-over';}});ctx.globalAlpha=1;
