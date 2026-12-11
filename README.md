@@ -4,14 +4,13 @@
 
 More of my work → [hubarahman2001-lab.github.io/portfolio](https://hubarahman2001-lab.github.io/portfolio/)
 
-Twelve small spells you cast with your hands, in one page. Open it, pick one, allow the camera and hold your hand up.
+Eleven small spells you cast with your hands, in one page. Open it, pick one, allow the camera and hold your hand up.
 
 | Mode | How it works |
 | --- | --- |
 | **The Tree** | A glowing tree made of tiny characters, built step by step: show your palm to grow it, draw circles with one finger to light it row by row, show a peace sign for the star (again for ornaments), show both palms for rainbow lights and a present, make a heart for a reindeer, wave for sparkles. A Start over button clears it. The camera sits in a small window in the corner. |
 | **Fog Mirror** | Your camera becomes a bathroom mirror. Blow into the microphone (or hold the Breathe button / space bar) to fog it up, wipe it clear with an open palm, write with one finger. Drips run down where you wipe. |
 | **Spirit Orb** | Hold both palms up, facing each other, and a spinning orb of light forms between them. Move your hands apart to make it bigger, close your fists or clap to release it in a burst. Three colour themes. |
-| **Frame Window** | Make a frame with both hands, each hand an L (index finger and thumb out, other fingers curled), one low-left and one high-right. Inside the frame the camera turns into a cartoon face, comic dots, pixels, neon or glitch. Show a peace sign to switch look. No camera: drag a box with the mouse. |
 | **Finger Garden** | Hold your fingers up and a flower blooms on every extended fingertip. Bring one to your open palm and it drops there, grows and plays a piano note; make a fist to clear the garden in a burst of petals. Butterflies drift to the blooms. No camera: hold the mouse to bloom, double-click to drop one. |
 | **Air Drawing Wall** | Point one finger and write on a glowing wall. Four brushes: neon, rainbow, chalk and ember. Snap to switch brush, make a fist to wipe the wall clean. No camera: drag the mouse, right-click to wipe. |
 | **Mood Effects** | Your hand changes the scene around you, like the webcam effect reels. Fist: a glass of lemonade and lemons raining down. Open palm: soft clouds drift around your hand. Peace sign: a burst of sparkles from your fingertips. One finger: light snow. No camera: hold the mouse button and tap the pill to switch effect. |
